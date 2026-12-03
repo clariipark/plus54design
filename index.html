@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>toujours plus</title>
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png?v=2">
+<link rel="shortcut icon" href="favicon.ico?v=2">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="description" content="+54 Design: branding, packaging, art direction and photography for cafés, restaurants, bakeries and hospitality. Paris.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--t1:clamp(44px,6vw,84px);--t2:clamp(30px,3.6vw,48px);--t3:20px;--cream:#fffbf2;--sand:#f5f2ec;--paper:#fbf7ee;--title:#555555;--ink:#191919;--blue:#004aad;--soft:#6b6660;--hair:#ddd5c6;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,8vw,120px);position:relative}
+.sand{background:var(--sand)}
+.grain{position:relative}
+.grain::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grain>*{position:relative}
+h1,h2,h3{font-family:"Hanken Grotesk",Inter,sans-serif;color:var(--title);margin:0;letter-spacing:-.025em;line-height:1.02}
+h2{font-size:var(--t1);font-weight:800}
+.sub{font-size:17px;color:var(--title);margin:.3em 0 0}
+.hand{mix-blend-mode:multiply}
+
+/* section divider: short, organic blue strokes that drift (pattern drawn by script) */
+.rough{position:relative;height:0;z-index:3}
+.rough::before{content:"";position:absolute;left:0;right:0;top:-6px;height:12px;background-image:var(--rough,none);background-repeat:repeat-x;background-position:0 50%;animation:roll 28s linear infinite}
+@keyframes roll{to{background-position-x:-320px}}
+
+/* reveal on scroll */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .write{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.6,.1,.2,1);transition-delay:var(--d,0s)}
+.js .write.in{clip-path:inset(0 0 0 0)}
+@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}
+.js .write.hw{clip-path:none;transition:none;--p:0%;-webkit-mask:linear-gradient(90deg,#000 calc(var(--p) - 1.5%),transparent var(--p));mask:linear-gradient(90deg,#000 calc(var(--p) - 1.5%),transparent var(--p))}
+.js .write.hw.in{animation:penW 3.4s cubic-bezier(.4,0,.6,1) var(--d,0s) forwards}
+.js .bonap .write.hw.in{animation-name:penB;animation-duration:2.6s}
+@keyframes penW{0%{--p:0%}0.0%{--p:0.9%}12.4%{--p:14.4%}16.5%{--p:19.8%}41.6%{--p:45.6%}45.8%{--p:48.9%}63.5%{--p:67.6%}67.7%{--p:70.9%}92.9%{--p:96.8%}97.0%{--p:96.8%}100.0%{--p:104%}}
+@keyframes penB{0%{--p:0%}0.0%{--p:2.7%}31.7%{--p:32.4%}36.2%{--p:40.0%}100.0%{--p:104%}}
+
+/* header + hero */
+.top{display:flex;justify-content:flex-end;padding-top:calc(26px + env(safe-area-inset-top,0px))}
+.top nav{display:flex;gap:22px;font-size:14px;align-items:center}
+.lang{display:flex;gap:10px;position:relative;z-index:5}
+.lang button{position:relative;background:none;border:0;font:500 12px Inter,sans-serif;letter-spacing:.08em;color:var(--soft);padding:10px 4px 8px;min-width:32px;cursor:pointer;transition:color .3s}
+.lang button::after{content:"";position:absolute;left:4px;right:4px;bottom:0;height:1px;background:#cfc6b5;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.lang button:hover,.lang button[aria-pressed=true]{color:var(--ink)}
+.lang button:hover::after,.lang button[aria-pressed=true]::after{transform:none}
+.cur{position:fixed;left:0;top:0;pointer-events:none;z-index:120;display:none;will-change:transform}
+.cur img{display:block;width:auto;height:50px;max-width:none;transform-origin:30% 0;transform:translate(-7px,-2px) rotate(var(--tilt,0deg)) scale(var(--s,1));transition:transform .3s cubic-bezier(.2,1.4,.4,1);filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.cur img[src*=matcha]{height:42px}
+.cur.on{--s:1.3}.cur.down{--s:.9}
+.cur span{position:absolute;left:26px;top:30px;white-space:nowrap;font:600 12px Inter,sans-serif;letter-spacing:.03em;color:var(--ink);background:#fff3cc;padding:4px 9px;border-radius:99px;opacity:0;transform:scale(.5);transform-origin:0 0;transition:opacity .2s,transform .3s cubic-bezier(.2,1.4,.4,1)}
+.cur span.show{opacity:1;transform:none}
+.has-cur .cur{display:block}
+.has-cur,.has-cur a,.has-cur button,.has-cur label{cursor:none}
+.has-cur input,.has-cur textarea{cursor:text}
+.top nav a{text-decoration:none;color:var(--soft);position:relative;padding-bottom:6px}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#cfc6b5;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
+.top nav a:hover::after,.top nav a[aria-current]::after{transform:none}
+.hero-head{--lw:clamp(108px,11vw,160px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-block:clamp(8px,2vw,20px) 14px}
+.logo{width:clamp(108px,11vw,160px)}
+.splash{display:none}
+.js .splash{position:fixed;inset:0;z-index:100;background:rgba(255,251,242,.86);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);display:grid;place-items:center;transition:background-color .8s ease .15s}
+.splash .sp{position:relative;container-type:inline-size;width:clamp(230px,29vw,370px);margin-top:-12vh}
+.splash .lg{display:block;width:100%;transform-origin:0 0;animation:open54 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes open54{0%{opacity:0;transform:scale(1.9) translate(-16%,-12%)}35%{opacity:1}}
+.splash .wel{display:block;font:400 min(14px,4.4cqw)/1 Inter,sans-serif;color:var(--ink);text-align:center;padding-left:12%;margin-bottom:18px;white-space:nowrap;animation:up .7s .7s cubic-bezier(.2,.8,.2,1) both;transition:opacity .4s}
+.js .splash.out{background-color:rgba(255,251,242,0);-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+.splash .wm{display:block;font:400 min(14px,4.4cqw)/1 Inter,sans-serif;color:var(--ink);text-align:center;padding-left:12%;margin-top:14px;white-space:nowrap;animation:up .7s 1.1s cubic-bezier(.2,.8,.2,1) both;transition:opacity .4s}
+.splash .ask{position:absolute;left:56%;top:calc(100% + clamp(34px,6vh,60px));transform:translate(-50%,10px);text-align:center;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),visibility .6s}
+.splash.asking .ask{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.splash .ask p{margin:0 0 14px;font:400 14px/1.3 Inter,sans-serif;color:var(--title)}
+.drinks{display:flex;justify-content:center;gap:clamp(28px,4vw,48px)}
+.drinks button{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:6px 10px;font:400 12px/1 Inter,sans-serif;color:var(--ink);cursor:pointer}
+.drinks img{height:64px;width:auto;transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.drinks button:hover img,.drinks button:focus-visible img{transform:translateY(-6px) rotate(-6deg) scale(1.08)}
+.drinks button span{padding-bottom:4px;border-bottom:1px solid transparent;transition:border-color .3s}
+.drinks button[data-d=matcha] img{height:54px;margin-top:10px}
+.drinks button::after{content:"";position:absolute;left:50%;top:-14px;width:84px;height:88px;margin-left:-42px;background:url(img/circle.png) center/100% 100% no-repeat;opacity:.7;pointer-events:none;-webkit-mask:conic-gradient(from 250deg,#000 var(--a),transparent 0);mask:conic-gradient(from 250deg,#000 var(--a),transparent 0);transition:--a .75s cubic-bezier(.5,.1,.3,1)}
+.drinks button:hover::after,.drinks button:focus-visible::after,.drinks button:active::after{--a:360deg}
+.splash.out .wel,.splash.out .wm,.splash.out .ask{opacity:0}
+.intro h1 .logo{visibility:hidden}
+@keyframes draw{to{--a:360deg}}
+.mark{width:var(--lw);margin:0 0 0 calc(var(--lw)*-.109)}
+.mark .logo{width:100%;display:block}
+.mark span{display:block;font:400 12px/1 Inter,sans-serif;letter-spacing:.01em;color:var(--ink);padding-left:10.9%;margin-top:7px;white-space:nowrap}
+.hh-r{display:flex;flex-direction:column;align-items:flex-end}
+.js h1 .logo{animation:none}
+@keyframes pop{from{opacity:0;transform:scale(.85) rotate(-4deg)}}
+.tag{font-size:12px;line-height:1;margin:7px 0 0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 .26em;color:var(--soft);letter-spacing:.01em}
+.js .tag span{display:inline-block;animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.5s + var(--i)*.09s)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.dog{width:calc(var(--lw)*.6);animation:bob 4s ease-in-out infinite;transform-origin:50% 90%}
+.dog:hover{animation:wiggle .6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+@keyframes wiggle{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.hero{position:relative;height:clamp(320px,52vw,720px);overflow:hidden;background:#2a1d14 url(img/hero.jpg) center/cover}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* le chef */
+.chef-head{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.chef-photo{width:clamp(96px,11vw,150px);aspect-ratio:1;border-radius:50%;object-fit:cover;transition:transform .5s}
+.chef-photo:hover{transform:rotate(-6deg) scale(1.05)}
+.chef-cols{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(30px,4vw,48px)}
+.chef-cols p{margin:0;color:var(--title);font-size:17px;line-height:1.7;text-align:justify;hyphens:auto}
+.chef-cols b{font-weight:700}
+.heart{width:52px;animation:beat 2.2s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{transform:scale(1) rotate(-4deg)}15%{transform:scale(1.14) rotate(2deg)}30%{transform:scale(1.02)}45%{transform:scale(1.1)}}
+
+/* bon appetit: project index (add a new <article class="pitem"> per project) */
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.bon-title{width:clamp(250px,27vw,380px)}
+.work-head p{margin:0;color:var(--soft);font-size:14px}
+.plist{border-top:1px solid var(--hair)}
+.pitem{border-bottom:1px solid var(--hair)}
+.phead{display:grid;grid-template-columns:56px minmax(0,1fr) auto 40px;align-items:center;gap:clamp(14px,2.4vw,32px);width:100%;padding:clamp(16px,2vw,26px) 0;background:none;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+.phead .no{font-size:14px;color:var(--soft)}
+.phead h3{font-size:var(--t1);font-weight:800;letter-spacing:-.045em;line-height:.95;transition:transform .6s cubic-bezier(.2,.7,.2,1),color .3s}
+.phead:hover h3,.pitem.open h3{transform:translateX(clamp(8px,1.4vw,20px));color:var(--ink)}
+.phead .kind{font-size:14px;color:var(--soft);text-align:right;line-height:1.4}
+.phead .kind b{display:block;color:var(--ink);font-weight:600}
+.plus{width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;position:relative;transition:transform .45s,background .3s}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%);transition:background .3s}
+.plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.pitem.open .plus{transform:rotate(45deg);background:var(--ink)}
+.pitem.open .plus::before,.pitem.open .plus::after{background:var(--cream)}
+.pbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s cubic-bezier(.2,.7,.2,1)}
+.pitem.open .pbody{grid-template-rows:1fr}
+.pbody>div{overflow:hidden}
+.pin{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,3vw,40px);padding:4px 0 clamp(26px,3vw,40px) calc(56px + clamp(14px,2.4vw,32px))}
+.pin p{margin:0 0 16px;color:var(--title);font-size:16px}
+.svc{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.svc li{font-size:12px;border:1px solid #cfc6b5;border-radius:99px;padding:4px 12px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.strip img{flex:none;height:clamp(220px,24vw,340px);width:auto;max-width:none;aspect-ratio:auto;object-fit:cover;scroll-snap-align:start;opacity:0;transform:translateY(30px) scale(.96);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.15s + var(--i,0)*.07s)}
+.pitem.open .strip img{opacity:1;transform:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.phead h3{position:relative;justify-self:start;width:fit-content}
+.phead h3::after{content:"";position:absolute;left:-15%;right:-15%;top:-40%;bottom:-44%;background:url(img/circle.png) center/100% 100% no-repeat;opacity:.7;pointer-events:none;-webkit-mask:conic-gradient(from 250deg,#000 var(--a),transparent 0);mask:conic-gradient(from 250deg,#000 var(--a),transparent 0);transition:--a .75s cubic-bezier(.5,.1,.3,1)}
+.phead:hover h3::after{--a:360deg}
+.pitem.more h3::after,.pitem.open h3::after{display:none}
+.fan{display:none!important}
+.pitem.more .phead h3{color:#f2d374}
+.pitem.more .phead:hover h3{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#d0e3ff;color:var(--ink);border:0;padding:15px 26px;font:600 16px Inter,sans-serif;cursor:pointer;border-radius:99px;text-decoration:none;transition:transform .25s}
+.btn i{font-style:normal;transition:transform .3s}
+.btn i.arr{display:inline-block;width:22px;height:8px;background:url(img/arrow.png) center/contain no-repeat}
+.btn:hover{transform:translateY(-2px) rotate(-1.5deg);background:#bcd6fb}
+.btn:hover i{transform:translateX(5px)}
+
+/* ticker: one line of services + a phrase moving the other way */
+.ticker{overflow:hidden;background:var(--cream);padding-block:clamp(22px,3vw,34px);display:grid;gap:8px}
+.trow{display:flex;width:max-content;will-change:transform}
+.trow span{display:flex;align-items:center;white-space:nowrap}
+.trow b{font:800 clamp(22px,2.6vw,34px)/1.1 "Hanken Grotesk",sans-serif;letter-spacing:-.03em;color:var(--title);transition:color .3s}
+.trow b:hover{color:var(--ink)}
+.trow .sep{display:inline-block;width:1.25em;height:.85em;margin:0 .55em;font-size:clamp(22px,2.6vw,34px);background:url(img/cloud1.png) center/contain no-repeat}
+.trow .sep.c2{background-image:url(img/cloud2.png)}
+.trow.two em{font:italic 400 17px/1.4 Inter,sans-serif;color:var(--soft);padding-right:.9em}
+
+/* notre carte: compose your menu */
+.carte-wrap{position:relative;margin-top:clamp(36px,4vw,56px)}
+.menu{position:relative;max-width:1100px;margin:0 auto;padding:clamp(34px,4vw,54px) clamp(22px,4.4vw,64px) clamp(30px,3.4vw,46px);background:#fffdf8;margin-block:30px}
+.frame{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.frame path{fill:none;stroke:#c9564d;stroke-linecap:round;stroke-linejoin:round}
+.menu-top{text-align:center;padding-bottom:clamp(8px,1.4vw,16px);margin-bottom:clamp(8px,1.4vw,16px);position:relative}
+.menu-top .k{font:500 12px Inter,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--soft)}
+.menu-top .h{font:800 var(--t2)/1.05 "Hanken Grotesk",sans-serif;letter-spacing:-.025em;color:var(--title);margin:12px 0 6px}
+.menu-top p{margin:0;color:var(--soft);font:italic 16px Inter,sans-serif}
+.menu-top .hint{justify-content:center;margin-top:16px;font-size:12px;color:var(--soft);display:flex;align-items:center;gap:8px}
+.menu-top .hint i{display:inline-block;width:14px;height:14px;border:1px solid var(--ink);border-radius:50%;animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(25,25,25,.35)}100%{box-shadow:0 0 0 10px rgba(25,25,25,0)}}
+.courses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.course{padding:0 clamp(12px,1.8vw,26px)}
+.course:first-child{border-left:0;padding-left:0}
+.course:last-child{padding-right:0}
+.course h3{height:clamp(62px,6vw,78px);display:flex;align-items:flex-end;justify-content:flex-start;margin:0 0 8px;padding-bottom:4px}
+.course .lt{height:clamp(36px,3.3vw,44px);width:auto}
+.course .lt.tall{height:clamp(56px,5.2vw,68px)}
+.course ul{list-style:none;margin:0;padding:0}
+.js .course li{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.4s + var(--k)*.07s)}
+.js .menu.in .course li{opacity:1;transform:none}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:baseline;gap:10px;width:100%;text-align:left;background:none;border:0;padding:8px 0;font:inherit;color:inherit;cursor:pointer;border-radius:0}
+.dish b{font:500 16px/1.3 Inter,sans-serif;color:var(--ink);transition:transform .3s}
+.dish .ld{display:none}
+.dish .mk{position:relative;width:20px;height:20px;align-self:start;margin-top:-1px}
+.dish .mk::before{content:"+";position:absolute;inset:0;display:grid;place-items:center;font:400 20px/1 Inter,sans-serif;color:var(--soft);transition:transform .35s cubic-bezier(.2,1.4,.4,1),opacity .25s,color .2s}
+.dish .mk::after{content:"";position:absolute;left:0;top:0;width:22px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 18'%3E%3Cpath d='M2 10 C4 11 6 14 8 16 C11 10 14 5 19 1' fill='none' stroke='%23191919' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .35s ease .1s}
+.dish:hover b{transform:translateX(3px)}
+.dish:hover .mk::before{color:var(--ink);transform:rotate(90deg)}
+.dish[aria-pressed=true] .mk::before{opacity:0;transform:rotate(180deg) scale(.4)}
+.dish[aria-pressed=true] .mk::after{clip-path:inset(0 0 0 0)}
+.dish[aria-pressed=true] b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.dish i{grid-column:1/-1;font-size:14px;color:var(--soft);margin-top:-4px}
+.order{margin-top:clamp(28px,3vw,40px);padding-top:22px;border-top:1px solid #e6dfd2;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.order .sel{font-size:14px;color:var(--title);min-height:1.5em}
+.order .sel b{color:var(--ink)}
+.order .count{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:99px;background:var(--ink);color:var(--cream);font:600 13px Inter,sans-serif;margin-right:10px;transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
+.order .count.bump{transform:scale(1.3)}
+.order .left{display:flex;align-items:center;gap:18px;flex-wrap:wrap;min-width:0}
+.plates{display:flex;align-items:center;padding-left:14px}
+.plates:empty{display:none}
+.plate{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 10px 18px -10px rgba(0,0,0,.5);margin-left:-14px;transform:rotate(var(--r,0deg));animation:drop .55s cubic-bezier(.2,1.4,.4,1) both}
+.plate.bye{animation:lift .3s ease forwards}
+@keyframes drop{from{opacity:0;transform:translateY(-46px) scale(.3) rotate(0deg)}}
+@keyframes lift{to{opacity:0;transform:translateY(-20px) scale(.5)}}
+.sticker{position:absolute;pointer-events:none;z-index:2}
+.nam{left:-86px;top:30%;width:58px;animation:sway 3.4s ease-in-out infinite}
+.label{left:-4%;bottom:-6%;width:150px;box-shadow:0 14px 24px -16px rgba(0,0,0,.45);animation:float 6s ease-in-out infinite}
+.yum{right:1%;top:-190px;width:126px;animation:bob 4.5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-8deg) translateY(-6px)}}
+@keyframes float{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-4deg) translateY(-10px)}}
+.peek{position:fixed;left:0;top:0;width:170px;aspect-ratio:1;border-radius:50%;border:2px solid #fff;object-fit:cover;pointer-events:none;z-index:20;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-6deg);transition:opacity .25s,transform .35s cubic-bezier(.2,1.3,.4,1);box-shadow:0 22px 36px -18px rgba(0,0,0,.45)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(var(--rot,-4deg))}
+.fan{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:20}
+.fan img{position:absolute;left:-80px;top:-100px;width:160px;height:200px;object-fit:cover;max-width:none;opacity:0;transform:scale(.3) rotate(0deg);transition:opacity .3s,transform .6s cubic-bezier(.2,1.4,.4,1);box-shadow:0 22px 36px -20px rgba(0,0,0,.45)}
+.fan img:nth-child(1){width:150px;height:150px;top:-60px;border-radius:50%;border:6px solid #fff}
+.fan img:nth-child(2){border-radius:999px 999px 18px 18px;z-index:1}
+.fan img:nth-child(3){width:150px;height:170px;border-radius:46% 54% 42% 58%/55% 45% 55% 45%}
+.fan.on img{opacity:1}
+.fan.on img:nth-child(1){transform:translate(-128px,34px) rotate(-10deg)}
+.fan.on img:nth-child(2){transform:translateY(-18px) rotate(3deg);transition-delay:.07s}
+.fan.on img:nth-child(3){transform:translate(124px,28px) rotate(9deg);transition-delay:.14s}
+.fan.on img:nth-child(1){animation:bobA 3s ease-in-out .6s infinite}
+.fan.on img:nth-child(3){animation:bobA 3.4s ease-in-out .8s infinite reverse}
+@keyframes bobA{50%{translate:0 -6px}}
+
+/* la recette */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,40px);margin-top:clamp(34px,5vw,60px)}
+.steps{position:relative}
+.steps::before{display:none;content:"";position:absolute;left:0;right:0;top:94px;height:1px;background:#d6cdbd;transform:scaleX(0);transform-origin:left;transition:transform 1.8s cubic-bezier(.6,.1,.2,1)}
+.steps.in::before{transform:none}
+.step{position:relative}
+.step .ic{height:94px;display:flex;align-items:flex-end;padding-bottom:4px;margin-bottom:18px;position:relative;isolation:isolate}
+.step .ic::before{display:none;content:"";position:absolute;left:-26px;bottom:-6px;width:128px;height:86px;background:url(img/cloud1.png) center/contain no-repeat;opacity:0;z-index:-1;transform:scale(.6);opacity:0;transition:transform .9s cubic-bezier(.2,1.4,.4,1),opacity .5s,border-radius .8s;transition-delay:calc(.2s + var(--j,0)*.35s)}
+.step:nth-child(even) .ic::before{background-image:url(img/cloud2.png)}
+.steps.in .step .ic::before{animation:drift 7s ease-in-out infinite;animation-delay:calc(var(--j,0)*-1.7s)}
+.step:nth-child(2) .ic::before{--j:1}.step:nth-child(3) .ic::before{--j:2}.step:nth-child(4) .ic::before{--j:3}
+@keyframes drift{0%,100%{translate:0 0}50%{translate:12px -5px}}
+.steps.in .step .ic::before{transform:none;opacity:1}
+.step:hover .ic::before{transform:scale(1.12) rotate(-3deg)}
+.step .ic img{height:78px;width:auto;mix-blend-mode:multiply;transform-origin:50% 100%}
+.js .step .ic img{opacity:0}
+.js .steps.in .step .ic img{animation:hop .9s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.3s + var(--j)*.35s)}
+@keyframes hop{0%{opacity:0;transform:translateY(24px) scale(.5) rotate(-12deg)}100%{opacity:1;transform:none}}
+.step:hover .ic img{animation:wiggle .6s ease-in-out!important;opacity:1}
+.step .n{font:800 var(--t2)/1 "Hanken Grotesk",sans-serif;color:var(--ink);display:inline-block;transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+.step:hover .n{transform:rotate(-10deg) scale(1.08)}
+.step h3{font-size:var(--t3);font-weight:700;margin:14px 0 2px}
+.step h3+small{display:block;color:var(--soft);font-size:14px;margin-bottom:10px}
+.step p{margin:0;font-size:16px;color:var(--title)}
+.step p b{color:var(--ink)}
+.bonap{display:flex;justify-content:center;margin-top:clamp(26px,3vw,40px)}
+.bonap img{width:clamp(150px,14vw,190px);transform:rotate(-3deg)}
+
+/* contact */
+.book{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(30px,6vw,96px);align-items:start;margin-top:clamp(30px,4vw,50px)}
+form{display:grid;gap:26px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.fld{position:relative;display:block}
+.fld input,.fld select,.fld textarea{font:17px Inter,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #cfc6b5;padding:24px 0 10px;width:100%;border-radius:0;appearance:none}
+.fld textarea{min-height:110px;resize:vertical}
+.fld span{position:absolute;left:0;top:24px;font-size:16px;color:var(--soft);pointer-events:none;transition:top .3s,font-size .3s,color .3s}
+.fld input:focus+span,.fld input:not(:placeholder-shown)+span,.fld textarea:focus+span,.fld textarea:not(:placeholder-shown)+span,.fld.sel span{top:0;font-size:12.5px;color:var(--ink);letter-spacing:.04em}
+.fld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fld:focus-within::after{transform:none}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none}
+.fld.sel select{cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23191919' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips label span{display:inline-block;border:1px solid #cfc6b5;border-radius:99px;padding:8px 16px;font-size:14.5px;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.chips label:hover span{transform:translateY(-2px)}
+.chips input:checked+span{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.qlbl{font-size:12.5px;letter-spacing:.04em;color:var(--ink);margin-bottom:10px}
+.done{font-size:15px;font-weight:600;margin:0}
+.printer{position:relative;padding-top:clamp(120px,14vw,200px)}
+.printer .yay{position:absolute;top:calc(clamp(120px,14vw,200px) - 112px);right:-34px;width:140px;z-index:1;animation:bob 3.6s ease-in-out infinite}
+.receipt{position:relative;background:#fff;padding:30px 26px 34px;font:14px/1.55 "Courier New",ui-monospace,monospace;text-align:center;transform:rotate(1.6deg);box-shadow:0 18px 30px -22px rgba(60,40,20,.5);transition:transform .5s}
+.receipt:hover{transform:rotate(-1deg)}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:linear-gradient(-45deg,transparent 6px,#fff 6px) 0 0/12px 10px repeat-x,linear-gradient(45deg,transparent 6px,#fff 6px) 0 0/12px 10px repeat-x}
+.receipt hr{border:0;border-top:2px dashed var(--ink);margin:14px 0}
+.receipt .big{font-size:19px;font-weight:700}
+.receipt a{text-decoration:none}
+.receipt .wa{display:inline-block;color:var(--ink)}
+.receipt .wa svg{width:22px;height:22px;vertical-align:-4px;margin-right:7px;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+.receipt .wa .num{position:relative;white-space:nowrap;padding:1px 3px;background:linear-gradient(#a9c3ea,#a9c3ea) 0 0/0 100% no-repeat;transition:background-size .35s cubic-bezier(.6,.1,.3,1)}
+.receipt .wa .num::before,.receipt .wa .num::after{content:"";position:absolute;width:12px;height:calc(100% + 12px);background:radial-gradient(circle at 50% 6px,#2f6fe0 5.5px,transparent 6.2px),linear-gradient(#2f6fe0,#2f6fe0) 50% 0/1.6px 100% no-repeat;opacity:0;transform:scale(.4);transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+.receipt .wa .num::before{left:-6px;top:-12px}
+.receipt .wa .num::after{right:-6px;bottom:-12px;transform:scale(.4) rotate(180deg)}
+.receipt .wa:hover .num,.receipt .wa:focus-visible .num{background-size:100% 100%}
+.receipt .wa:hover .num::before,.receipt .wa:focus-visible .num::before{opacity:1;transform:none;transition-delay:.1s}
+.receipt .wa:hover .num::after,.receipt .wa:focus-visible .num::after{opacity:1;transform:rotate(180deg);transition-delay:.45s}
+.receipt .wa:hover svg{transform:rotate(-14deg) scale(1.15)}
+.receipt .r{display:flex;justify-content:space-between;gap:12px;text-align:left}
+.receipt .r em{font-style:normal;text-align:right;overflow-wrap:anywhere;text-transform:uppercase}
+.receipt .r em.flash{animation:flash .5s}
+@keyframes flash{0%{background:#191919;color:#fff}100%{background:transparent}}
+
+/* footer */
+footer{padding-block:30px calc(24px + env(safe-area-inset-bottom,0px))}
+.foot{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.foot .brand{display:flex;align-items:end;gap:10px}
+.foot .brand .logo{width:58px}
+.foot .brand .ic{height:26px;width:auto;opacity:.85;transition:transform .3s}
+.foot .brand .ic:hover{transform:rotate(-10deg) scale(1.1)}
+.social{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--soft)}
+.social a{display:inline-block;width:24px;height:24px;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
+.social a svg{width:100%;height:100%;display:block}
+.social a:hover{transform:rotate(-10deg) scale(1.08)}
+.legal{margin-top:18px;padding-top:14px;border-top:1px solid #e3dccf;font-size:12px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:1100px){.label{display:none}}
+@media (max-width:1320px){.nam{display:none}.yum{right:0}}
+@media (max-width:900px){
+ .chef-cols{grid-template-columns:1fr}
+ .heart{justify-self:center}
+ .book{grid-template-columns:1fr}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .courses{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+ .course:nth-child(3){padding-left:0}
+ .course:nth-child(2){padding-right:0}
+ .pin{grid-template-columns:1fr;padding-left:0}
+ .printer{max-width:420px}
+}
+@media (max-width:640px){
+ .courses{grid-template-columns:1fr}
+ .course{padding:0}
+ .course h3{height:auto}
+ .steps{grid-template-columns:1fr}
+ .steps::before{display:none}
+ .row2{grid-template-columns:1fr}
+ .phead{grid-template-columns:minmax(0,1fr) 40px}
+ .phead .no,.phead .kind{display:none}
+ .yum{display:none}
+ .chef-cols p{text-align:left}
+}
+@media (hover:none){.peek,.fan{display:none}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .course li,.strip img,.js .step .ic img{opacity:1;transform:none}.js .write{clip-path:none;-webkit-mask:none;mask:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="splash"><div class="sp"><span class="wel" aria-hidden="true">welcome · bienvenue · bienvenido</span><img class="lg" src="img/logo.png" alt=""><span class="wm" aria-hidden="true">cinquante quatre design.</span><div class="ask"><p>What are you drinking today?</p><div class="drinks"><button data-d="latte"><img src="img/latte.png" alt=""><span>iced latte</span></button><button data-d="matcha"><img src="img/matcha.png?v=2" alt=""><span>matcha latte</span></button></div></div></div></div>
+<script>{const H=document.documentElement,t0=Date.now(),sp=document.querySelector('.splash');H.classList.add('intro');
+const fine=matchMedia('(hover: hover) and (pointer: fine)').matches,cimg=()=>document.querySelector('.cur img');
+const end=()=>{H.classList.remove('intro');sp.remove()},fly=()=>{if(sp.classList.contains('out'))return;const im=sp.querySelector('.lg'),lg=document.querySelector('h1 .logo');if(lg){const t=lg.getBoundingClientRect(),s=im.getBoundingClientRect();if(t.bottom>0&&t.top<innerHeight&&s.width){im.style.animation='none';im.style.transition='transform .95s cubic-bezier(.7,0,.2,1)';im.style.transform=`translate(${t.left-s.left}px,${t.top-s.top}px) scale(${t.width/s.width})`}else sp.style.opacity=0}sp.classList.add('out');setTimeout(end,1000)},ask=()=>{if(!fine)return fly();sp.classList.add('asking');setTimeout(()=>{if(sp.classList.contains('out'))return;const c=document.querySelector('.cur img');if(c){c.src='img/latte.png?v=2';delete c.dataset.was}fly()},6000)},go=()=>{if(sp.dataset.go)return;sp.dataset.go=1;setTimeout(ask,Math.max(0,(fine?2600:3400)-(Date.now()-t0)))};
+sp.querySelectorAll('.drinks button').forEach(b=>{const src='img/'+b.dataset.d+'.png?v=2';b.addEventListener('mouseenter',()=>{const c=cimg();if(c){c.dataset.was=c.dataset.was||c.getAttribute('src');c.src=src}});b.addEventListener('mouseleave',()=>{const c=cimg();if(c&&c.dataset.was){c.src=c.dataset.was;delete c.dataset.was}});b.addEventListener('click',()=>{const c=cimg();if(c){c.src=src;delete c.dataset.was}try{localStorage.setItem('p54-drink',b.dataset.d)}catch(e){}fly()})});
+addEventListener('load',go);setTimeout(go,4500)}</script>
+<div class="cur" aria-hidden="true"><img src="img/latte.png" alt=""><span></span></div>
+
+<!-- 1 · INICIO -->
+<header class="grain" id="home">
+  <div class="wrap top">
+    <nav aria-label="Main"><span class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="fr" aria-pressed="false">FR</button><button data-l="es" aria-pressed="false">ES</button></span></nav>
+  </div>
+  <div class="wrap hero-head">
+    <h1 class="mark"><img class="logo" src="img/logo.png" alt="+54"><span>cinquante quatre design.</span></h1>
+    <div class="hh-r">
+      <a class="dog" href="#contact" aria-label="Contact"><img src="img/contact.png" alt="Dog in a beret at a laptop: contact +54" class="hand"></a>
+      <p class="tag"><span style="--i:0">Where</span><span style="--i:1">great</span><span style="--i:2">brands</span><span style="--i:3">are</span><span style="--i:4">served.</span></p>
+    </div>
+  </div>
+  <!-- Hero video: save the file as site/img/hero.mp4 (until then the poster image shows). -->
+  <div class="hero">
+    <video autoplay muted loop playsinline preload="auto" poster="img/hero.jpg">
+      <source src="img/hero.mp4" type="video/mp4">
+    </video>
+  </div>
+</header>
+
+<!-- 2 · LE CHEF -->
+<section class="band grain" id="chef" aria-labelledby="chef-t">
+  <div class="wrap">
+    <div class="chef-head rv">
+      <div><h2 id="chef-t">Le chef</h2><p class="sub">About me.</p></div>
+      <img class="chef-photo" src="img/chef.png" alt="Clara Park, founder of +54 Design">
+    </div>
+    <div class="chef-cols">
+      <p class="rv">Founded by Clara Park, a <b>Korean-Argentine</b> designer based in Paris, +54 Design brings together creativity, cultural perspectives, and a passion for storytelling. With a background in interior design, our approach is shaped by curiosity, exploration, and the belief that great design goes beyond aesthetics. We create brands that feel personal, authentic, and memorable.</p>
+      <img class="heart hand rv" style="--d:.2s" src="img/heart.png" alt="">
+      <p class="rv" style="--d:.35s">We collaborate with <b>restaurants, cafés, bakeries, and hospitality</b> brands to turn ideas into meaningful visual experiences. From <b>branding</b> and <b>packaging</b> to photography and digital design, we love exploring new creative possibilities, learning along the way, and bringing a human touch to every project.</p>
+    </div>
+  </div>
+</section>
+
+<div class="rough" aria-hidden="true"></div>
+
+<!-- 3 · BON APPÉTIT: projects -->
+<section class="band sand grain" id="work" aria-labelledby="bon-t">
+  <div class="wrap">
+    <div class="work-head">
+      <h2 id="bon-t"><img class="bon-title hand write hw" src="img/we-make.png" alt="We make cool stuff"></h2>
+      <p class="rv">Selected projects, served fresh from our kitchen.</p>
+    </div>
+    <div class="plist">
+      <!-- To add a project: copy one <article class="pitem"> block, change the number, name, text and images. -->
+      <article class="pitem open rv" data-img="p11,p10,p12">
+        <button class="phead" aria-expanded="true"><span class="no">01</span><h3>ondo</h3><span class="kind"><b>Paris</b>Food labo · Coffee · Épicerie</span><span class="plus" aria-hidden="true"></span></button>
+        <div class="pbody"><div><div class="pin">
+          <div><p>A Korean-inspired food lab and coffee shop in Paris. A full identity that lives everywhere: from the shop sign to the sauce bottle, the menu and the loyalty card.</p>
+          <ul class="svc"><li>Branding</li><li>Signage</li><li>Packaging</li><li>Menus</li><li>Posters</li><li>Photography</li></ul></div>
+          <div class="strip">
+            <img style="--i:0" src="img/p10.jpg" alt="ondo vertical shop sign" loading="lazy">
+            <img style="--i:1" src="img/p11.jpg" alt="ondo bottled drinks with illustrated labels" loading="lazy">
+            <img style="--i:2" src="img/p12.jpg" alt="ondo menu on a clipboard" loading="lazy">
+            <img style="--i:3" src="img/p9.jpg" alt="Goma latte poster" loading="lazy">
+            <img style="--i:4" src="img/p18.jpg" alt="Our special grains coffee label" loading="lazy">
+            <img style="--i:5" src="img/p17.jpg" alt="Peanut sauce label" loading="lazy">
+            <img style="--i:6" src="img/p15.jpg" alt="ondo loyalty cards" loading="lazy">
+            <img style="--i:7" src="img/p1.jpg" alt="ondo shopfront" loading="lazy">
+          </div>
+        </div></div></div>
+      </article>
+      <article class="pitem rv" data-img="p6,p23,p16">
+        <button class="phead" aria-expanded="false"><span class="no">02</span><h3>manna</h3><span class="kind"><b>Buenos Aires</b>Korean bakery &amp; pâtisserie</span><span class="plus" aria-hidden="true"></span></button>
+        <div class="pbody"><div><div class="pin">
+          <div><p>A Korean cake shop in Buenos Aires. Christmas packaging, seasonal gift tags and product photography that make you want to open the box right away.</p>
+          <ul class="svc"><li>Packaging</li><li>Illustration</li><li>Art direction</li><li>Photography</li></ul></div>
+          <div class="strip">
+            <img style="--i:0" src="img/p23.jpg" alt="Red manna panettone box" loading="lazy">
+            <img style="--i:1" src="img/p24.jpg" alt="manna box, back side" loading="lazy">
+            <img style="--i:2" src="img/p16.jpg" alt="Panettone with the HOHO! box" loading="lazy">
+            <img style="--i:3" src="img/p6.jpg" alt="Cream puffs from above" loading="lazy">
+            <img style="--i:4" src="img/p5.jpg" alt="Halved filled bun" loading="lazy">
+            <img style="--i:5" src="img/p4.jpg" alt="Christmas jars with tags" loading="lazy">
+            <img style="--i:6" src="img/p8.jpg" alt="Row of halved buns" loading="lazy">
+          </div>
+        </div></div></div>
+      </article>
+      <article class="pitem more rv">
+        <a class="phead" href="#contact"><span class="no">03</span><h3>your brand?</h3><span class="kind"><b>Next on the menu</b>Réserver une table</span><span class="plus" aria-hidden="true"></span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="rough" aria-hidden="true"></div>
+<div class="ticker" aria-hidden="true">
+  <div class="trow one"></div>
+</div>
+
+<!-- 4 · NOTRE CARTE -->
+<div class="rough" aria-hidden="true"></div>
+<section class="band grain" id="carte" aria-labelledby="carte-t">
+  <div class="wrap">
+    <div class="rv"><h2 id="carte-t">Notre carte</h2><p class="sub">What we can cook up for your brand.</p></div>
+    <div class="carte-wrap">
+      <img class="sticker nam hand" src="img/t-nam.png" alt="">
+      <img class="sticker yum hand" src="img/yummy.png" alt="">
+      <div class="menu rv"><svg class="frame" aria-hidden="true"><path class="w" stroke-width="2.4"/><path class="l" stroke-width="2"/></svg>
+        <div class="menu-top">
+          <div class="h">composez votre menu</div>
+          <div class="hint" id="hint"><i></i><span>Tap a dish to add it</span></div>
+        </div>
+        <div class="courses">
+          <div class="course">
+            <h3><img class="lt hand write" src="img/t-entrees.png?v=3" alt="Les entrées"></h3>
+            <ul>
+              <li style="--k:0"><button class="dish" aria-pressed="false" data-img="p1"><b>Naming</b><i>a name worth repeating</i></button></li>
+              <li style="--k:1"><button class="dish" aria-pressed="false" data-img="p14"><b>Brand strategy</b><i>the recipe behind it</i></button></li>
+              <li style="--k:2"><button class="dish" aria-pressed="false" data-img="p9"><b>Art direction</b><i>a clear look, every time</i></button></li>
+            </ul>
+          </div>
+          <div class="course">
+            <h3><img class="lt tall hand write" style="--d:.15s" src="img/t-plats.png?v=3" alt="Les plats principaux"></h3>
+            <ul>
+              <li style="--k:0"><button class="dish" aria-pressed="false" data-img="p16"><b>Branding</b><i>logo, identity &amp; illustration</i></button></li>
+              <li style="--k:1"><button class="dish" aria-pressed="false" data-img="p23"><b>Packaging</b><i>boxes, bags, jars, bottles</i></button></li>
+              <li style="--k:2"><button class="dish" aria-pressed="false" data-img="p6"><b>Photography</b><i>food that looks like it tastes</i></button></li>
+            </ul>
+          </div>
+          <div class="course">
+            <h3><img class="lt tall hand write" style="--d:.3s" src="img/t-accomp.png?v=3" alt="Les accompagnements"></h3>
+            <ul>
+              <li style="--k:0"><button class="dish" aria-pressed="false" data-img="p12"><b>Menus</b><i>easy to read, hard to forget</i></button></li>
+              <li style="--k:1"><button class="dish" aria-pressed="false" data-img="p15"><b>Print materials</b><i>cards, flyers, stickers &amp; more</i></button></li>
+            </ul>
+          </div>
+          <div class="course">
+            <h3><img class="lt tall hand write" style="--d:.45s" src="img/t-desserts.png?v=3" alt="Les desserts"></h3>
+            <ul>
+              <li style="--k:0"><button class="dish" aria-pressed="false" data-img="p24"><b>Social media assets</b><i>posts &amp; stories</i></button></li>
+              <li style="--k:1"><button class="dish" aria-pressed="false" data-img="p10"><b>Signage</b><i>shopfronts &amp; boards</i></button></li>
+              <li style="--k:2"><button class="dish" aria-pressed="false" data-img="p11"><b>Web design</b><i>a home online</i></button></li>
+              <li style="--k:3"><button class="dish" aria-pressed="false" data-img="p4"><b>Special creative requests</b><i>ask the chef</i></button></li>
+            </ul>
+          </div>
+        </div>
+        <div class="bonap"><img class="hand write hw" src="img/t-bonap.png" alt="Bon appétit"></div>
+        <div class="order">
+          <div class="left"><div class="plates" id="plates" aria-hidden="true"></div><div class="sel" id="sel"></div></div>
+          <a class="btn" href="#contact" id="order-btn"><span id="order-lbl">Commander</span> <i class="arr" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <img class="peek" id="peek" alt="" aria-hidden="true">
+  <div class="fan" id="fan" aria-hidden="true"><img alt=""><img alt=""><img alt=""></div>
+</section>
+
+<div class="rough" aria-hidden="true"></div>
+
+<!-- 5 · LA RECETTE -->
+<section class="band sand grain" id="recette" aria-labelledby="rec-t">
+  <div class="wrap">
+    <div class="rv"><h2 id="rec-t">La recette</h2><p class="sub">Our process.</p></div>
+    <div class="steps">
+      <div class="step rv"><div class="ic"><img src="img/basket.png" alt="" style="--j:0"></div><div class="n">01</div><h3>Les ingrédients</h3><small>Discovery &amp; briefing</small><p>We get to know <b>your brand</b>, <b>your story</b>, <b>your goals</b> and <b>your needs</b> to build a clear <b>creative direction</b>.</p></div>
+      <div class="step rv" style="--d:.12s"><div class="ic"><img src="img/box.png" alt="" style="--j:1"></div><div class="n">02</div><h3>La cuisson</h3><small>Creation &amp; development</small><p>We turn <b>ideas</b> into <b>concepts</b> through research, moodboards and visual exploration, shaping the identity step by step.</p></div>
+      <div class="step rv" style="--d:.24s"><div class="ic"><img src="img/thumb.png" alt="" style="--j:2"></div><div class="n">03</div><h3>Le service</h3><small>Review &amp; refinement</small><p>We <b>present the work</b>, gather <b>your feedback</b> and <b>refine every detail</b> until everything feels <b>right</b> and <b>consistent</b>.</p></div>
+      <div class="step rv" style="--d:.36s"><div class="ic"><img src="img/truck.png" alt="" style="--j:3"></div><div class="n">04</div><h3>À table !</h3><small>Final delivery</small><p>Once approved, <b>we prepare</b> and <b>deliver all final assets</b>, guidelines and files, ready <b>to bring your brand to life</b>.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="rough" aria-hidden="true"></div>
+
+<!-- 6 · CONTACT -->
+<section class="band grain" id="contact" aria-labelledby="ct-t">
+  <div class="wrap">
+    <div class="rv"><h2 id="ct-t">Réserver une table.</h2><p class="sub">Contact us.</p></div>
+    <div class="book">
+      <form id="f" class="rv" name="order" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Nuevo pedido en +54 Design">
+        <p hidden><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+        <div class="row2">
+          <label class="fld"><input id="f-name" name="name" autocomplete="name" placeholder=" " required><span>Name</span></label>
+          <label class="fld"><input id="f-mail" name="email" type="email" autocomplete="email" placeholder=" " required><span>Email address</span></label>
+        </div>
+        <label class="fld"><input id="f-biz" name="business" placeholder=" "><span>Your café, bakery or restaurant</span></label>
+        <div>
+          <div class="qlbl">I'm hungry for</div>
+          <div class="chips" id="chips">
+            <label><input type="radio" name="course" value="Les entrées" checked><span>Les entrées</span></label>
+            <label><input type="radio" name="course" value="Les plats principaux"><span>Les plats principaux</span></label>
+            <label><input type="radio" name="course" value="Les accompagnements"><span>Les accompagnements</span></label>
+            <label><input type="radio" name="course" value="Les desserts"><span>Les desserts</span></label>
+            <label><input type="radio" name="course" value="Le menu complet"><span>Le menu complet</span></label>
+          </div>
+        </div>
+        <label class="fld"><textarea id="f-msg" name="message" placeholder=" " required></textarea><span>Leave a message</span></label>
+        <div><button class="btn" type="submit">Send my order <i class="arr" aria-hidden="true"></i></button></div>
+        <p class="done" id="f-done" hidden></p>
+      </form>
+      <div class="printer rv" style="--d:.2s">
+        <img class="yay hand" src="img/yay.png" alt="">
+          <div class="receipt">
+            <div>WE ARE PREPARING YOUR ORDER,<br>PLEASE TAKE YOUR RECEIPT</div>
+            <hr>
+            <div class="r"><span>TABLE</span><em id="r-name">+54</em></div>
+            <div class="r"><span>PLACE</span><em id="r-biz">—</em></div>
+            <div class="r"><span>ORDER</span><em id="r-course">LES ENTRÉES</em></div>
+            <div class="r"><span>CHEF</span><em>CLARA PARK</em></div>
+            <div class="r"><span>DATE</span><em id="r-date"></em></div>
+            <hr>
+            <div>YOUR ORDER NUMBER IS</div>
+            <div class="big"><a class="wa" href="https://wa.me/33745188034" aria-label="WhatsApp +33 7 45 18 80 34"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="wl">WhatsApp</span><br><span class="num">+33 7 45 18 80 34</span></a></div>
+            <hr>
+            <div>MERCI · GRACIAS · THANK YOU</div>
+          </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="sand grain">
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand"><img class="logo" src="img/logo.png" alt="+54 Design"><img class="ic hand" src="img/gift.png" alt=""><img class="ic hand" src="img/truck.png" alt=""><img class="ic hand" src="img/arg.png" alt=""></div>
+      <div class="social"><span>follow us!</span>
+        <!-- TODO: replace # with the real profile URLs -->
+        <a href="https://www.linkedin.com/company/cinquantequatre" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="8" fill="#0A66C2"/><path fill="#fff" d="M13.2 10.5a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2zM11 17.5h4.4V30H11zM18.1 17.5h4.2v1.7h.1c.6-1.1 2-2.2 4.2-2.2 4.4 0 5.3 2.9 5.3 6.7V30h-4.4v-5.6c0-1.3 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V30h-4.3z"/></svg></a>
+        <a href="https://www.instagram.com/plus54design/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 40 40"><defs><radialGradient id="ig" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="40" height="40" rx="10" fill="url(#ig)"/><rect x="10" y="10" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="20" cy="20" r="4.8" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="26.2" cy="13.8" r="1.5" fill="#fff"/></svg></a>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 +54 Design · Clara Park · Paris</span><span>Hand-made with love (and coffee).</span></div>
+  </div>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // organic blue strokes for section dividers: short, even rhythm, softly curved
+  let s = 54; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  let paths = '', x = 3;
+  while (x < 306) {
+    const len = 10 + rnd() * 5, y1 = 6 + (rnd() - .5) * .9, y2 = 6 + (rnd() - .5) * .9, cy = (y1 + y2) / 2 + (rnd() - .5) * 1.6;
+    paths += `<path d='M${x.toFixed(1)} ${y1.toFixed(1)}Q${(x + len / 2).toFixed(1)} ${cy.toFixed(1)} ${(x + len).toFixed(1)} ${y2.toFixed(1)}' stroke-width='${(1.3 + rnd() * .35).toFixed(2)}'/>`;
+    x += len + 6 + rnd() * 2;
+  }
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='320' height='12'><g fill='none' stroke='#8fb4ec' stroke-linecap='round'>${paths}</g></svg>`;
+  document.documentElement.style.setProperty('--rough', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+
+  // reveal on scroll
+  const els = document.querySelectorAll('.rv,.write:not(.hw),.steps');
+  if ('IntersectionObserver' in window && !reduce) {
+    // hand-lettered titles start fully clipped, which some browsers never report as visible,
+    // so their parent is watched instead and the title is revealed with it
+    const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { [e.target, ...(e.target._w || [])].forEach(x => x.classList.add('in')); rio.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(el => {
+      if (!el.classList.contains('write')) return rio.observe(el);
+      const p = el.parentElement; (p._w = p._w || []).push(el); rio.observe(p);
+    });
+    // handwritten titles: write again every time they come back into view
+    const hio = new IntersectionObserver(es => es.forEach(e => { const w = e.target.querySelector('.hw'); if (e.intersectionRatio >= .6) w.classList.add('in'); else if (!e.isIntersecting) w.classList.remove('in'); }), {threshold:[0,.6]});
+    document.querySelectorAll('.write.hw').forEach(w => hio.observe(w.parentElement));
+  } else document.querySelectorAll('.rv,.write,.steps').forEach(el => el.classList.add('in'));
+
+  // ticker: services one way (pushed by scroll), a long phrase gliding the other way
+  const r1 = document.querySelector('.trow.one');
+  const fillTicker = (words, phrase) => {
+    const one = `<span>${words.map((w, i) => `<b>${w}</b><i class="sep c${i % 2 + 1}"></i>`).join('')}</span>`; r1.innerHTML = one + one;
+  };
+  if (!reduce) {
+    const rows = [[r1, 0, .5, true]]; let lastY = scrollY, boost = 0;
+    const tick = () => {
+      const dy = scrollY - lastY; lastY = scrollY; boost = boost * .92 + Math.abs(dy) * .1;
+      rows.forEach(r => { const w = r[0].scrollWidth / 2; if (!w) return; r[1] -= r[2] * (r[3] ? 1 + boost : 1); if (r[1] <= -w) r[1] += w; if (r[1] > 0) r[1] -= w; r[0].style.transform = `translate3d(${r[1].toFixed(2)}px,0,0)`; });
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // hand-drawn frame: straight line on the paper edge, a soft wave around it
+  const menuEl = document.querySelector('.menu'), frame = menuEl.querySelector('.frame');
+  const drawFrame = () => {
+    const W = menuEl.offsetWidth, H = menuEl.offsetHeight, small = innerWidth < 600;
+    const d = small ? 13 : 24, amp = small ? 4 : 5.5, r = d * .9;
+    const x0 = -d, y0 = -d, w = W + 2 * d, h = H + 2 * d;
+    const segs = [w - 2 * r, Math.PI * r / 2, h - 2 * r, Math.PI * r / 2, w - 2 * r, Math.PI * r / 2, h - 2 * r, Math.PI * r / 2];
+    const P = segs.reduce((a, b) => a + b, 0), n = Math.round(P / (small ? 22 : 30)), lam = P / n;
+    const at = s => { // point + outward normal on the rounded rectangle
+      const corners = [[x0 + w - r, y0 + r, -Math.PI / 2], [x0 + w - r, y0 + h - r, 0], [x0 + r, y0 + h - r, Math.PI / 2], [x0 + r, y0 + r, Math.PI]];
+      const lines = [[x0 + r, y0, 1, 0, 0, -1], [x0 + w, y0 + r, 0, 1, 1, 0], [x0 + w - r, y0 + h, -1, 0, 0, 1], [x0, y0 + h - r, 0, -1, -1, 0]];
+      for (let k = 0; k < 4; k++) {
+        const L = segs[2 * k]; if (s <= L) { const [lx, ly, dx, dy, nx, ny] = lines[k]; return [lx + dx * s, ly + dy * s, nx, ny]; } s -= L;
+        const A = segs[2 * k + 1]; if (s <= A || k === 3) { const [cx, cy, a0] = corners[k], a = a0 + Math.min(s, A) / r; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, Math.cos(a), Math.sin(a)]; } s -= A;
+      }
+    };
+    let dw = '';
+    for (let s = 0; s <= P + 0.1; s += 2.5) {
+      const [x, y, nx, ny] = at(Math.min(s, P)), j = amp * (1 + .14 * Math.sin(s * .011) + .08 * Math.sin(s * .047));
+      const off = Math.sin(2 * Math.PI * s / lam) * j;
+      dw += (s ? 'L' : 'M') + (x + nx * off).toFixed(1) + ' ' + (y + ny * off).toFixed(1);
+    }
+    frame.querySelector('.w').setAttribute('d', dw + 'Z');
+    const wob = (a, b, k) => { let q = ''; const len = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.max(2, Math.round(len / 60));
+      for (let i = 1; i <= m; i++) { const t = i / m, e = i === m ? 0 : Math.sin(i * 2.3 + k) * .7; q += `L${(a[0] + (b[0] - a[0]) * t + (b[1] !== a[1] ? e : 0)).toFixed(1)} ${(a[1] + (b[1] - a[1]) * t + (b[0] !== a[0] ? e : 0)).toFixed(1)}`; } return q; };
+    frame.querySelector('.l').setAttribute('d', 'M0 0' + wob([0, 0], [W, 0], 1) + wob([W, 0], [W, H], 2) + wob([W, H], [0, H], 3) + wob([0, H], [0, 0], 4));
+  };
+  const fro = new ResizeObserver(drawFrame); fro.observe(menuEl);
+
+  // floating photo that follows the cursor (projects + menu)
+  const peek = document.getElementById('peek');
+  const hoverPeek = (el, src, ok = () => true) => {
+    el.addEventListener('mouseenter', () => { if (!ok()) return; peek.src = 'img/' + src + '.jpg'; peek.style.setProperty('--rot', (Math.random() * 12 - 6).toFixed(1) + 'deg'); peek.classList.add('on'); });
+    el.addEventListener('mouseleave', () => peek.classList.remove('on'));
+    el.addEventListener('mousemove', e => { if (!ok()) { peek.classList.remove('on'); return; } peek.style.left = Math.min(e.clientX + 160, innerWidth - 120) + 'px'; peek.style.top = e.clientY + 'px'; });
+  };
+
+  // projects: open / close a plate
+  document.querySelectorAll('.pitem').forEach(it => {
+    const btn = it.querySelector('button.phead');
+    if (!btn) return;
+    btn.addEventListener('click', () => { const o = it.classList.toggle('open'); btn.setAttribute('aria-expanded', o); if (o) peek.classList.remove('on'); });
+    if (!it.dataset.img) return;
+    const srcs = it.dataset.img.split(','), fan = document.getElementById('fan'), imgs = fan.querySelectorAll('img');
+    const off = () => fan.classList.remove('on');
+    btn.addEventListener('mouseenter', () => { if (it.classList.contains('open')) return; imgs.forEach((im, i) => im.src = 'img/' + srcs[i] + '.jpg'); fan.classList.add('on'); });
+    btn.addEventListener('mouseleave', off);
+    btn.addEventListener('click', off);
+    btn.addEventListener('mousemove', e => { if (it.classList.contains('open')) return off(); fan.style.left = Math.min(e.clientX + 260, innerWidth - 220) + 'px'; fan.style.top = e.clientY + 'px'; });
+  });
+
+  // menu: pick dishes, build an order
+  const dishes = [...document.querySelectorAll('.dish')], sel = document.getElementById('sel'), plates = document.getElementById('plates');
+  dishes.forEach(d => d.querySelector('b').insertAdjacentHTML('afterend', '<span class="ld"></span><span class="mk" aria-hidden="true"></span>'));
+  const picked = () => dishes.filter(d => d.getAttribute('aria-pressed') === 'true').map(d => d.querySelector('b').textContent);
+  const renderOrder = () => {
+    const p = picked();
+    const t = T();
+    sel.innerHTML = `<span class="count" id="count">${p.length}</span>` + (p.length ? `${t.order} <b>${p.join(', ')}</b>` : t.empty);
+    const c = document.getElementById('count'); requestAnimationFrame(() => { c.classList.add('bump'); setTimeout(() => c.classList.remove('bump'), 250); });
+  };
+  dishes.forEach(d => {
+    d.addEventListener('click', () => {
+      const on = d.getAttribute('aria-pressed') !== 'true';
+      d.setAttribute('aria-pressed', on); renderOrder();
+      const k = 'pl-' + dishes.indexOf(d);
+      if (on) { const im = new Image(); im.className = 'plate'; im.id = k; im.alt = ''; im.src = 'img/' + d.dataset.img + '.jpg'; im.style.setProperty('--r', (Math.random() * 24 - 12).toFixed(1) + 'deg'); plates.appendChild(im); peek.classList.remove('on'); }
+      else { const im = document.getElementById(k); if (im) { im.classList.add('bye'); setTimeout(() => im.remove(), 300); } }
+    });
+    hoverPeek(d, d.dataset.img);
+  });
+  document.getElementById('order-btn').addEventListener('click', () => {
+    const p = picked(), msg = document.getElementById('f-msg');
+    if (p.length && !msg.value.trim()) { msg.value = T().pre + p.join(', ') + '.'; msg.dispatchEvent(new Event('input', {bubbles:true})); }
+  });
+
+  // live receipt
+  const f = document.getElementById('f'), done = document.getElementById('f-done');
+  const now = new Date(); document.getElementById('r-date').textContent = now.toLocaleDateString('fr-FR') + ' ' + now.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'});
+  const set = (id, v) => { const el = document.getElementById(id); if (el.textContent === v) return; el.textContent = v; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
+  f.addEventListener('input', () => {
+    set('r-name', f.name.value.trim() || '+54');
+    set('r-biz', f.business.value.trim() || '—');
+    set('r-course', f.course.value);
+  });
+
+  // send: Formspree receives the order and emails it to Clara.
+  // If the form service can't be reached (e.g. local preview), the order opens in WhatsApp instead.
+  const WA = '33745188034';
+  const FORM_URL = 'https://formspree.io/f/moewajod';
+  const msgs = {
+    en: ['Merci {n}! Your order is in the kitchen. We\'ll get back to you soon.', 'Sending your order…', 'The kitchen didn\'t get that, so we\'re opening WhatsApp with your order…'],
+    fr: ['Merci {n} ! Votre commande est en cuisine. On vous répond très vite.', 'Envoi de votre commande…', 'La cuisine n\'a pas reçu la commande, on ouvre WhatsApp avec votre message…'],
+    es: ['¡Gracias {n}! Tu pedido ya está en la cocina. Te respondemos pronto.', 'Enviando tu pedido…', 'La cocina no recibió el pedido, así que abrimos WhatsApp con tu mensaje…']
+  };
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    const m = msgs[document.documentElement.lang] || msgs.en, d = Object.fromEntries(new FormData(f)), btn = f.querySelector('button[type=submit]');
+    done.textContent = m[1]; done.hidden = false; btn.disabled = true;
+    try {
+      const r = await fetch(FORM_URL, {method:'POST', headers:{'Accept':'application/json'}, body:new FormData(f)});
+      if (!r.ok) throw 0;
+      done.textContent = m[0].replace('{n}', d.name);
+      f.reset(); f.dispatchEvent(new Event('input'));
+    } catch {
+      done.textContent = m[2];
+      const txt = `Hola Clara! I'm ${d.name} (${d.email})${d.business ? ' from ' + d.business : ''}. I'm hungry for: ${d.course}.\n\n${d.message}`;
+      setTimeout(() => { location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(txt); }, 900);
+    }
+    btn.disabled = false;
+  });
+
+  // ---------- languages: EN (default) · FR · ES ----------
+  const L = {
+    fr: {
+      nav: ['accueil','contact'], tag: ['Là','où','les','grandes','marques','sont','servies.'], about: 'À propos.',
+      c1: "Fondé par Clara Park, designer <b>coréano-argentine</b> installée à Paris, +54 Design mêle créativité, regards croisés entre les cultures et amour des histoires bien racontées. Forte d'une formation en architecture d'intérieur, notre approche se nourrit de curiosité et d'exploration, avec une conviction : un bon design va bien au-delà de l'esthétique. Nous créons des marques sincères, personnelles et mémorables.",
+      c2: "Nous accompagnons <b>restaurants, cafés, boulangeries et lieux d'accueil</b> pour transformer leurs idées en univers visuels qui ont du sens. Du <b>branding</b> au <b>packaging</b>, en passant par la photo et le digital, nous aimons explorer de nouvelles pistes, apprendre en route et glisser une touche humaine dans chaque projet.",
+      lead: "Une sélection de projets, tout juste sortis de notre cuisine.",
+      p1k: '<b>Paris</b>Food lab · Coffee shop · Épicerie', p1: "Un food lab et coffee shop d'inspiration coréenne à Paris. Une identité complète qui se décline partout : de l'enseigne à la bouteille de sauce, du menu à la carte de fidélité.", p1s: ['Branding','Signalétique','Packaging','Menus','Affiches','Photographie'],
+      p2k: '<b>Buenos Aires</b>Boulangerie-pâtisserie coréenne', p2: "Une pâtisserie coréenne à Buenos Aires. Packaging de Noël, étiquettes cadeaux et photos produit qui donnent envie d'ouvrir la boîte tout de suite.", p2s: ['Packaging','Illustration','Direction artistique','Photographie'],
+      p3h: 'votre marque ?', p3k: '<b>Prochain au menu</b>Réserver une table',
+      words: ['Branding','Packaging','Photographie','Naming','Stratégie de marque','Direction artistique','Menus','Supports imprimés','Réseaux sociaux','Signalétique','Web design'],
+      phrase: "Cuisiné à la main à Paris · Inspiré par l'artisanat latino-américain · Servi avec amour aux cafés, restaurants et boulangeries ·",
+      carte: 'Ce qu’on peut cuisiner pour votre marque.', menuP: 'Choisissez vos plats, on les prépare ensemble.', hint: 'Choisissez un plat pour l’ajouter',
+      dishes: [["Naming","un nom qu'on a envie de répéter"],["Stratégie de marque","la recette derrière tout ça"],["Direction artistique","une image cohérente, toujours"],["Branding","logo, identité &amp; illustration"],["Packaging","boîtes, sacs, bocaux, bouteilles"],["Photographie","aussi bon en photo qu'en vrai"],["Menus","faciles à lire, impossibles à oublier"],["Supports imprimés","cartes, flyers, stickers &amp; plus"],["Réseaux sociaux","posts &amp; stories"],["Signalétique","devantures &amp; ardoises"],["Web design","votre maison en ligne"],["Demandes spéciales","sur demande au chef"]],
+      empty: 'Votre commande est vide. Service compris, prix sur demande.', order: 'Votre commande :', btn: 'Commander', pre: "Bonjour Clara ! J'aimerais commander : ",
+      rec: 'Notre méthode.', steps: [['Découverte & brief',"Nous apprenons à connaître <b>votre marque</b>, <b>votre histoire</b>, <b>vos objectifs</b> et <b>vos besoins</b> pour définir une <b>direction créative</b> claire."],['Création & développement',"Nous transformons les <b>idées</b> en <b>concepts</b> grâce à la recherche, aux moodboards et à l'exploration visuelle, pour façonner l'identité étape par étape."],['Retours & ajustements',"Nous <b>présentons le travail</b>, recueillons <b>vos retours</b> et <b>affinons chaque détail</b> jusqu'à ce que tout soit <b>juste</b> et <b>cohérent</b>."],['Livraison finale',"Une fois validé, <b>nous préparons</b> et <b>livrons tous les fichiers finaux</b> et le guide de marque, prêts <b>à donner vie à votre marque</b>."]],
+      ct: 'Écrivez-nous.', f: ['Nom','Adresse e-mail','Votre café, boulangerie ou restaurant','J’ai envie de','Laissez-nous un message','Envoyer ma commande <i class="arr" aria-hidden="true"></i>'],
+      follow: 'suivez-nous !', legal: 'Fait main, avec amour (et du café).'
+    },
+    es: {
+      nav: ['inicio','contacto'], tag: ['Donde','se','sirven','las','grandes','marcas.'], about: 'Sobre mí.',
+      c1: "Fundado por Clara Park, diseñadora <b>coreano-argentina</b> radicada en París, +54 Design mezcla creatividad, miradas de distintas culturas y muchas ganas de contar historias. Con formación en diseño de interiores, nuestro enfoque nace de la curiosidad y la exploración, con una convicción: el buen diseño va mucho más allá de lo estético. Creamos marcas personales, auténticas y memorables.",
+      c2: "Trabajamos con <b>restaurantes, cafés, panaderías y marcas gastronómicas</b> para convertir ideas en experiencias visuales con sentido. Del <b>branding</b> y el <b>packaging</b> a la fotografía y el diseño digital, nos encanta probar cosas nuevas, aprender en el camino y ponerle un toque humano a cada proyecto.",
+      lead: 'Una selección de proyectos, recién salidos de nuestra cocina.',
+      p1k: '<b>París</b>Food lab · Cafetería · Almacén', p1: 'Un food lab y coffee shop de inspiración coreana en París. Una identidad completa que vive en todas partes: del cartel a la botella de salsa, del menú a la tarjeta de fidelidad.', p1s: ['Branding','Señalética','Packaging','Menús','Afiches','Fotografía'],
+      p2k: '<b>Buenos Aires</b>Panadería y pastelería coreana', p2: 'Una pastelería coreana en Buenos Aires. Packaging navideño, etiquetas de regalo y fotos de producto que dan ganas de abrir la caja ya mismo.', p2s: ['Packaging','Ilustración','Dirección de arte','Fotografía'],
+      p3h: '¿tu marca?', p3k: '<b>Lo que sigue en el menú</b>Reservar una mesa',
+      words: ['Branding','Packaging','Fotografía','Naming','Estrategia de marca','Dirección de arte','Menús','Impresos','Redes sociales','Señalética','Diseño web'],
+      phrase: 'Cocinado a mano en París · Inspirado en la artesanía latinoamericana · Servido con amor a cafés, restaurantes y panaderías ·',
+      carte: 'Lo que podemos cocinar para tu marca.', menuP: 'Elegí tus platos y los cocinamos juntos.', hint: 'Elegí un plato para sumarlo',
+      dishes: [["Naming","un nombre que da ganas de repetir"],["Estrategia de marca","la receta detrás de todo"],["Dirección de arte","una imagen clara, siempre"],["Branding","logo, identidad e ilustración"],["Packaging","cajas, bolsas, frascos, botellas"],["Fotografía","comida que se ve tan rica como es"],["Menús","fáciles de leer, difíciles de olvidar"],["Impresos","tarjetas, flyers, stickers y más"],["Redes sociales","posts y stories"],["Señalética","fachadas y pizarras"],["Diseño web","tu casa online"],["Pedidos especiales","preguntale al chef"]],
+      empty: 'Tu pedido está vacío. Servicio incluido, precios a consultar.', order: 'Tu pedido:', btn: 'Pedir', pre: '¡Hola Clara! Me gustaría pedir: ',
+      rec: 'Nuestro proceso.', steps: [['Descubrimiento y brief','Conocemos <b>tu marca</b>, <b>tu historia</b>, <b>tus objetivos</b> y <b>tus necesidades</b> para construir una <b>dirección creativa</b> clara.'],['Creación y desarrollo','Convertimos <b>ideas</b> en <b>conceptos</b> a través de investigación, moodboards y exploración visual, dando forma a la identidad paso a paso.'],['Revisión y ajustes','<b>Presentamos el trabajo</b>, recibimos <b>tu feedback</b> y <b>afinamos cada detalle</b> hasta que todo se sienta <b>justo</b> y <b>coherente</b>.'],['Entrega final','Una vez aprobado, <b>preparamos</b> y <b>entregamos todos los archivos finales</b> y la guía de marca, listos <b>para darle vida a tu marca</b>.']],
+      ct: 'Contactanos.', f: ['Nombre','Email','Tu café, panadería o restaurante','Tengo ganas de','Dejanos un mensaje','Enviar mi pedido <i class="arr" aria-hidden="true"></i>'],
+      follow: '¡seguinos!', legal: 'Hecho a mano con amor (y café).'
+    }
+  };
+  const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+  const items = $$('.plist > article');
+  // capture English from the page so it stays the source of truth
+  const en = {
+    nav: $$('.top nav > a').map(a => a.textContent), tag: $$('.tag span').map(x => x.textContent), about: $('#chef .sub').innerHTML,
+    c1: $$('.chef-cols p')[0].innerHTML, c2: $$('.chef-cols p')[1].innerHTML, lead: $('.work-head p').innerHTML,
+    p1k: items[0].querySelector('.kind').innerHTML, p1: items[0].querySelector('.pin p').innerHTML, p1s: $$('.plist > article:nth-of-type(1) .svc li').map(x => x.textContent),
+    p2k: items[1].querySelector('.kind').innerHTML, p2: items[1].querySelector('.pin p').innerHTML, p2s: $$('.plist > article:nth-of-type(2) .svc li').map(x => x.textContent),
+    p3h: items[2].querySelector('h3').textContent, p3k: items[2].querySelector('.kind').innerHTML,
+    words: ['Branding','Packaging','Photography','Naming','Brand strategy','Art direction','Menus','Print materials','Social media','Signage','Web design'],
+    phrase: 'Cooked by hand in Paris · Inspired by Latin American craft · Served with love to cafés, restaurants and bakeries ·',
+    carte: $('#carte .sub').innerHTML, hint: $('#hint span').textContent,
+    dishes: dishes.map(d => [d.querySelector('b').textContent, d.querySelector('i').innerHTML]),
+    empty: 'Your order is empty. Service compris, prices on request.', order: 'Your order:', btn: 'Commander', pre: "Hi Clara! I'd like to order: ",
+    rec: $('#recette .sub').innerHTML, steps: $$('.step').map(st => [st.querySelector('small').innerHTML, st.querySelector('p').innerHTML]),
+    ct: $('#contact .sub').innerHTML, f: [...$$('.fld span').map(x => x.textContent).slice(0, 3), $('.qlbl').textContent, $$('.fld span')[3].textContent, $('#f .btn').innerHTML],
+    follow: $('.social > span').textContent, legal: $('.legal span:last-child').textContent
+  };
+  L.en = en;
+  let lang = 'en';
+  const T = () => L[lang];
+  const setLang = l => {
+    lang = L[l] ? l : 'en'; const t = T();
+    document.documentElement.lang = lang;
+    $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+    $$('.top nav > a').forEach((a, i) => a.textContent = t.nav[i]);
+    $('.tag').innerHTML = t.tag.map((w, i) => `<span style="--i:${i}">${w}</span>`).join('');
+    $('#chef .sub').innerHTML = t.about; $$('.chef-cols p')[0].innerHTML = t.c1; $$('.chef-cols p')[1].innerHTML = t.c2;
+    $('.work-head p').innerHTML = t.lead;
+    items[0].querySelector('.kind').innerHTML = t.p1k; items[0].querySelector('.pin p').innerHTML = t.p1; items[0].querySelector('.svc').innerHTML = t.p1s.map(x => `<li>${x}</li>`).join('');
+    items[1].querySelector('.kind').innerHTML = t.p2k; items[1].querySelector('.pin p').innerHTML = t.p2; items[1].querySelector('.svc').innerHTML = t.p2s.map(x => `<li>${x}</li>`).join('');
+    items[2].querySelector('h3').textContent = t.p3h; items[2].querySelector('.kind').innerHTML = t.p3k;
+    fillTicker(t.words, t.phrase);
+    $('#carte .sub').innerHTML = t.carte; $('#hint span').textContent = t.hint;
+    dishes.forEach((d, i) => { d.querySelector('b').textContent = t.dishes[i][0]; d.querySelector('i').innerHTML = t.dishes[i][1]; });
+    $('#order-lbl').textContent = t.btn; renderOrder();
+    $('#recette .sub').innerHTML = t.rec; $$('.step').forEach((st, i) => { st.querySelector('small').innerHTML = t.steps[i][0]; st.querySelector('p').innerHTML = t.steps[i][1]; });
+    $('#contact .sub').innerHTML = t.ct; const fs = $$('.fld span');
+    fs[0].textContent = t.f[0]; fs[1].textContent = t.f[1]; fs[2].textContent = t.f[2]; $('.qlbl').textContent = t.f[3]; fs[3].textContent = t.f[4]; $('#f .btn').innerHTML = t.f[5];
+    $('.social > span').textContent = t.follow; $('.legal span:last-child').textContent = t.legal;
+    try { localStorage.setItem('p54-lang', lang); } catch (e) {}
+  };
+  $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+  let saved = null; try { saved = localStorage.getItem('p54-lang'); } catch (e) {}
+  const q = new URLSearchParams(location.search).get('lang');
+  setLang(q || saved || 'en');
+
+  // hero video: make sure it starts (some browsers need a nudge), loops silently
+  const hv = $('.hero video'); hv.muted = true; const pl = () => hv.play().catch(() => {}); pl(); hv.addEventListener('canplay', pl, {once:true});
+
+  // custom cursor (mouse only)
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    document.documentElement.classList.add('has-cur');
+    const cur = $('.cur'), lbl = cur.querySelector('span');
+    let mx = -100, my = -100, px = mx, tilt = 0;
+    addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.transform = `translate(${mx}px,${my}px)`; });
+    const loop = () => { const v = mx - px; px = mx; tilt += (Math.max(-22, Math.min(22, v * 1.4)) - tilt) * .15; cur.style.setProperty('--tilt', tilt.toFixed(2) + 'deg'); requestAnimationFrame(loop); };
+    loop();
+    const word = { en: ['open','close','add','remove'], fr: ['ouvrir','fermer','ajouter','retirer'], es: ['abrir','cerrar','sumar','quitar'] };
+    addEventListener('mouseover', e => {
+      const t = e.target, w = word[lang];
+      cur.classList.remove('on'); lbl.classList.remove('show');
+      const ph = t.closest('button.phead'), di = t.closest('.dish');
+      if (ph) { lbl.textContent = ph.closest('.pitem').classList.contains('open') ? w[1] : w[0]; lbl.classList.add('show'); cur.classList.add('on'); return; }
+      if (di) { lbl.textContent = di.getAttribute('aria-pressed') === 'true' ? w[3] : w[2]; lbl.classList.add('show'); cur.classList.add('on'); return; }
+      if (t.closest('a,button,label,.strip')) cur.classList.add('on');
+    });
+    addEventListener('click', e => { const di = e.target.closest('.dish'); if (di) lbl.textContent = di.getAttribute('aria-pressed') === 'true' ? word[lang][3] : word[lang][2]; });
+    addEventListener('mousedown', () => cur.classList.add('down'));
+    addEventListener('mouseup', () => cur.classList.remove('down'));
+    document.addEventListener('mouseleave', () => { cur.style.opacity = 0; });
+    document.addEventListener('mouseenter', () => { cur.style.opacity = 1; });
+  }
+
+  // nav state
+  const links = document.querySelectorAll('.top nav a');
+  const nio = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) links.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + x.target.id)); }), {threshold:.3});
+  ['home','contact'].forEach(id => nio.observe(document.getElementById(id)));
+}
+</script>
+</body>
+</html>
