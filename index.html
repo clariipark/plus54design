@@ -122,7 +122,7 @@ h1,h2,h3{text-wrap:balance}
 .mopen .burger{background-image:url(img/cloud2.png)}
 .mopen .burger i::before{top:3.25px;transform:rotate(45deg)}
 .mopen .burger i::after{top:3.25px;transform:rotate(-45deg)}
-.mnav{position:fixed;z-index:55;top:calc(74px + env(safe-area-inset-top,0px));right:max(3.4vw,16px);width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow-y:auto;background:var(--cream);border:1px solid var(--ink);border-radius:22px;padding:14px 26px 18px;box-shadow:0 26px 50px -30px rgba(60,40,20,.55);visibility:hidden;opacity:0;transform:translateY(-10px) scale(.97);transform-origin:top right;transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+.mnav{position:fixed;z-index:55;top:calc(74px + env(safe-area-inset-top,0px));right:max(3.4vw,16px);width:min(400px,calc(100vw - 32px));max-height:calc(100vh - 100px);overflow-y:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .34 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") var(--cream);border:1px solid var(--ink);border-radius:22px;padding:14px 26px 18px;box-shadow:0 26px 50px -30px rgba(60,40,20,.55);visibility:hidden;opacity:0;transform:translateY(-10px) scale(.97);transform-origin:top right;transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
 .mopen .mnav{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.2,1.2,.4,1)}
 .mnav ol{list-style:none;margin:0;padding:0}
 .mnav li{border-bottom:1px solid var(--hair);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -498,8 +498,8 @@ addEventListener('load',go);setTimeout(go,4500)}</script>
       <article class="pitem open rv" data-img="manna-4,manna-1,manna-2">
         <button class="phead" aria-expanded="true"><span class="no">01</span><h3 class="has-logo"><img class="plogo manna" src="img/logo-manna.png" alt="manna"></h3><span class="picon" aria-hidden="true"><img src="img/icon-manna.png" alt=""></span><span class="kind"><b>Buenos Aires</b>Korean bakery &amp; pâtisserie</span><span class="plus" aria-hidden="true"></span></button>
         <div class="pbody"><div><div class="pin">
-          <div><p>A Korean bakery shop in Buenos Aires. Christmas packaging, seasonal gift tags and product photography that make you want to open the box right away.</p>
-          <ul class="svc"><li>Packaging</li><li>Illustration</li><li>Art direction</li><li>Photography</li></ul></div>
+          <div><p>A Korean bakery shop in Buenos Aires that keeps tradition at the heart of every recipe, from classic Korean breads to cakes made just like at home. We carried that story into every detail: special packaging for events and seasonal products, menus and product photography that make you want to open the box right away.</p>
+          <ul class="svc"><li>Packaging</li><li>Menus</li><li>Illustration</li><li>Art direction</li><li>Photography</li></ul></div>
           <div class="strip">
             <img style="--i:0" src="img/manna-1.jpg" alt="Panettone with the HOHO! box" loading="lazy">
             <img style="--i:1" src="img/manna-2.jpg" alt="Christmas jars with gift tags" loading="lazy">
@@ -511,7 +511,7 @@ addEventListener('load',go);setTimeout(go,4500)}</script>
       <article class="pitem rv" data-img="ondo-2,ondo-5,ondo-3">
         <button class="phead" aria-expanded="false"><span class="no">02</span><h3 class="has-logo"><img class="plogo ondo" src="img/logo-ondo.png" alt="ondo"></h3><span class="picon" aria-hidden="true"><img src="img/icon-ondo.png" alt=""></span><span class="kind"><b>Paris</b>Food labo · Coffee · Épicerie</span><span class="plus" aria-hidden="true"></span></button>
         <div class="pbody"><div><div class="pin">
-          <div><p>An Asian-inspired food lab and coffee shop in Paris, with an Asian-French fusion twist. A full identity that lives everywhere: from the shop sign to the sauce bottle, the menu and the loyalty card.</p>
+          <div><p>An Asian-French fusion food lab and coffee shop in Paris. A full identity that lives everywhere: from the shop sign to the sauce bottle, the menu and the loyalty card.</p>
           <ul class="svc"><li>Branding</li><li>Signage</li><li>Packaging</li><li>Menus</li><li>Posters</li><li>Photography</li></ul></div>
           <div class="strip">
             <img style="--i:0" src="img/ondo-1.jpg" alt="ondo shop sign under the glass roof" loading="lazy">
@@ -526,7 +526,7 @@ addEventListener('load',go);setTimeout(go,4500)}</script>
       <article class="pitem rv" data-img="ph-2,ph-7,ph-6">
         <button class="phead" aria-expanded="false"><span class="no">03</span><h3>photography</h3><span class="kind"><b>Around the world</b>Cafés · Restaurants</span><span class="plus" aria-hidden="true"></span></button>
         <div class="pbody"><div><div class="pin">
-          <div><p>Personal work for cafés and restaurants. Colour, texture and natural light: food photos that make you want to sit down and order.</p>
+          <div><p>Photo shoots for cafés, restaurants and food brands, built around texture, colour and natural light. Every dish is styled and shot to show its true character: pictures that taste as good as the food and make you want to sit down and order.</p>
           <ul class="svc"><li>Photography</li><li>Food styling</li><li>Art direction</li></ul></div>
           <div class="strip">
             <img style="--i:0" src="img/ph-1.jpg?v=2" alt="Café door framed with greenery" loading="lazy">
@@ -868,9 +868,9 @@ addEventListener('load',go);setTimeout(go,4500)}</script>
       c1: "Fondée par Clara Park, designer <b>coréano-argentine</b> installée à Paris, cette agence mêle créativité, cultures et une vraie passion pour les histoires bien racontées. Forte d'une formation en architecture d'intérieur, nous abordons chaque marque comme un espace : avec curiosité, envie d'explorer et la conviction qu'un bon design va bien au-delà de l'esthétique. Nous créons des marques et les aidons à devenir personnelles, sincères et mémorables.",
       c2: "Nous imaginons des identités pour <b>restaurants, cafés, boulangeries et lieux d'accueil</b>, et transformons leurs idées en expériences visuelles qui donnent envie de revenir. Du <b>branding</b> au <b>packaging</b>, en passant par la photo et le digital, nous aimons tester de nouvelles recettes, apprendre en route et glisser une touche humaine dans chaque projet.",
       lead: "Une sélection de projets, tout juste sortis de notre cuisine.",
-      p1k: '<b>Buenos Aires</b>Boulangerie-pâtisserie coréenne', p1: "Une boulangerie-pâtisserie coréenne à Buenos Aires. Packaging de Noël, étiquettes cadeaux et photos produit qui donnent envie d'ouvrir la boîte tout de suite.", p1s: ['Packaging','Illustration','Direction artistique','Photographie'],
-      p2k: '<b>Paris</b>Food lab · Coffee shop · Épicerie', p2: "Un food lab et coffee shop d'inspiration asiatique à Paris, entre fusion asiatique et française. Une identité complète qui se décline partout : de l'enseigne à la bouteille de sauce, du menu à la carte de fidélité.", p2s: ['Branding','Signalétique','Packaging','Menus','Affiches','Photographie'],
-      p3k: '<b>Autour du monde</b>Cafés · Restaurants', p3: "Un travail personnel pour cafés et restaurants. Couleur, texture et lumière naturelle : des photos qui donnent envie de s'asseoir et de commander.", p3s: ['Photographie','Stylisme culinaire','Direction artistique'],
+      p1k: '<b>Buenos Aires</b>Boulangerie-pâtisserie coréenne', p1: "Une boulangerie coréenne à Buenos Aires qui garde la tradition au cœur de chaque recette, des pains coréens classiques aux gâteaux faits comme à la maison. Nous avons porté cette histoire dans chaque détail : packagings spéciaux pour les événements et les produits de saison, menus et photos produit qui donnent envie d'ouvrir la boîte tout de suite.", p1s: ['Packaging','Menus','Illustration','Direction artistique','Photographie'],
+      p2k: '<b>Paris</b>Food lab · Coffee shop · Épicerie', p2: "Un food lab et coffee shop de fusion franco-asiatique à Paris. Une identité complète qui se décline partout : de l'enseigne à la bouteille de sauce, du menu à la carte de fidélité.", p2s: ['Branding','Signalétique','Packaging','Menus','Affiches','Photographie'],
+      p3k: '<b>Autour du monde</b>Cafés · Restaurants', p3: "Des shootings photo pour cafés, restaurants et marques culinaires, pensés autour de la texture, de la couleur et de la lumière naturelle. Chaque plat est stylisé et photographié pour révéler son vrai caractère : des images aussi savoureuses que la cuisine, qui donnent envie de s'asseoir et de commander.", p3s: ['Photographie','Stylisme culinaire','Direction artistique'],
       p4h: 'votre marque ?', p4k: '<b>À qui le tour ?</b>Réserver une table',
       words: ['Branding','Packaging','Photographie','Naming','Stratégie de marque','Direction artistique','Menus','Supports imprimés','Réseaux sociaux','Signalétique','Web design'],
       phrase: "Cuisiné à la main à Paris · Inspiré par l'artisanat latino-américain · Servi avec amour aux cafés, restaurants et boulangeries ·",
