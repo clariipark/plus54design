@@ -132,13 +132,15 @@ h1,h2,h3{text-wrap:balance}
 .mnav a b{font:800 26px/1 "Hanken Grotesk",Inter,sans-serif;letter-spacing:-.035em;transition:transform .5s cubic-bezier(.2,.7,.2,1),color .3s}
 .mnav a span{font-size:12.5px;color:var(--soft);text-align:right}
 .mnav a:hover b,.mnav a:focus-visible b{transform:translateX(8px);color:var(--ink)}
+.mlogo{height:38px;width:auto;display:block}
 .mfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-size:12px;color:var(--soft)}
 
 /* le chef */
 .chef-head{display:flex;justify-content:space-between;align-items:center;gap:24px}
 .chef-photo{width:clamp(96px,11vw,150px);aspect-ratio:1;border-radius:50%;object-fit:cover;transition:transform .5s}
 .chef-photo:hover{transform:rotate(-6deg) scale(1.05)}
-.chef-cols{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(30px,4vw,48px)}
+.chef-cols{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start;margin-top:clamp(30px,4vw,48px)}
+.chef-cols>:nth-child(2){align-self:center}
 .chef-cols p{margin:0;color:var(--title);font-size:17px;line-height:1.7;text-align:justify;hyphens:manual}
 .chef-cols b{font-weight:700}
 .heart{width:52px;animation:beat 2.2s ease-in-out infinite}
@@ -162,7 +164,8 @@ h1,h2,h3{text-wrap:balance}
 .plogo.ondo{height:clamp(40px,4.9vw,68px)}
 .plogo.manna{height:clamp(28px,3.5vw,48px);margin-block:clamp(7px,.8vw,11px)}
 .phead h3{font-size:var(--t1);font-weight:800;letter-spacing:-.045em;line-height:.95;transition:transform .6s cubic-bezier(.2,.7,.2,1),color .3s}
-.phead:hover h3,.pitem.open h3{transform:translateX(clamp(8px,1.4vw,20px));color:var(--ink)}
+.phead:hover h3{transform:translateX(clamp(8px,1.4vw,20px));color:var(--ink)}
+.pitem.open h3,.pitem.open .phead:hover h3{transform:none;color:var(--ink)}
 .phead .kind{font-size:14px;color:var(--soft);text-align:right;line-height:1.4}
 .phead .kind b{display:block;color:var(--ink);font-weight:600}
 .plus{width:40px;height:40px;border:1px solid var(--ink);border-radius:50%;position:relative;transition:transform .45s,background .3s}
@@ -449,7 +452,7 @@ addEventListener('load',go);setTimeout(go,4500)}</script>
       <li style="--i:3"><a href="#recette"><small>04</small><b>La recette</b><span>Our process</span></a></li>
       <li style="--i:4"><a href="#contact"><small>05</small><b>Réserver une table</b><span>Contact</span></a></li>
     </ol>
-    <div class="mfoot"><span class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">en</button><button data-l="fr" aria-pressed="false">fr</button></span><span>© +54 Design · Paris</span></div>
+    <div class="mfoot"><span class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">en</button><button data-l="fr" aria-pressed="false">fr</button></span><img class="mlogo" src="img/logo.png" alt="+54"></div>
   </nav>
   <div class="wrap wide hero-head">
     <h1 class="mark"><img class="logo" src="img/logo.png" alt="+54"><span>cinquante quatre design.</span></h1>
@@ -495,7 +498,7 @@ addEventListener('load',go);setTimeout(go,4500)}</script>
       <article class="pitem open rv" data-img="manna-4,manna-1,manna-2">
         <button class="phead" aria-expanded="true"><span class="no">01</span><h3 class="has-logo"><img class="plogo manna" src="img/logo-manna.png" alt="manna"></h3><span class="picon" aria-hidden="true"><img src="img/icon-manna.png" alt=""></span><span class="kind"><b>Buenos Aires</b>Korean bakery &amp; pâtisserie</span><span class="plus" aria-hidden="true"></span></button>
         <div class="pbody"><div><div class="pin">
-          <div><p>A Korean cake shop in Buenos Aires. Christmas packaging, seasonal gift tags and product photography that make you want to open the box right away.</p>
+          <div><p>A Korean bakery shop in Buenos Aires. Christmas packaging, seasonal gift tags and product photography that make you want to open the box right away.</p>
           <ul class="svc"><li>Packaging</li><li>Illustration</li><li>Art direction</li><li>Photography</li></ul></div>
           <div class="strip">
             <img style="--i:0" src="img/manna-1.jpg" alt="Panettone with the HOHO! box" loading="lazy">
@@ -508,7 +511,7 @@ addEventListener('load',go);setTimeout(go,4500)}</script>
       <article class="pitem rv" data-img="ondo-2,ondo-5,ondo-3">
         <button class="phead" aria-expanded="false"><span class="no">02</span><h3 class="has-logo"><img class="plogo ondo" src="img/logo-ondo.png" alt="ondo"></h3><span class="picon" aria-hidden="true"><img src="img/icon-ondo.png" alt=""></span><span class="kind"><b>Paris</b>Food labo · Coffee · Épicerie</span><span class="plus" aria-hidden="true"></span></button>
         <div class="pbody"><div><div class="pin">
-          <div><p>A Korean-inspired food lab and coffee shop in Paris. A full identity that lives everywhere: from the shop sign to the sauce bottle, the menu and the loyalty card.</p>
+          <div><p>An Asian-inspired food lab and coffee shop in Paris, with an Asian-French fusion twist. A full identity that lives everywhere: from the shop sign to the sauce bottle, the menu and the loyalty card.</p>
           <ul class="svc"><li>Branding</li><li>Signage</li><li>Packaging</li><li>Menus</li><li>Posters</li><li>Photography</li></ul></div>
           <div class="strip">
             <img style="--i:0" src="img/ondo-1.jpg" alt="ondo shop sign under the glass roof" loading="lazy">
@@ -865,8 +868,8 @@ addEventListener('load',go);setTimeout(go,4500)}</script>
       c1: "Fondée par Clara Park, designer <b>coréano-argentine</b> installée à Paris, cette agence mêle créativité, cultures et une vraie passion pour les histoires bien racontées. Forte d'une formation en architecture d'intérieur, nous abordons chaque marque comme un espace : avec curiosité, envie d'explorer et la conviction qu'un bon design va bien au-delà de l'esthétique. Nous créons des marques et les aidons à devenir personnelles, sincères et mémorables.",
       c2: "Nous imaginons des identités pour <b>restaurants, cafés, boulangeries et lieux d'accueil</b>, et transformons leurs idées en expériences visuelles qui donnent envie de revenir. Du <b>branding</b> au <b>packaging</b>, en passant par la photo et le digital, nous aimons tester de nouvelles recettes, apprendre en route et glisser une touche humaine dans chaque projet.",
       lead: "Une sélection de projets, tout juste sortis de notre cuisine.",
-      p1k: '<b>Buenos Aires</b>Boulangerie-pâtisserie coréenne', p1: "Une pâtisserie coréenne à Buenos Aires. Packaging de Noël, étiquettes cadeaux et photos produit qui donnent envie d'ouvrir la boîte tout de suite.", p1s: ['Packaging','Illustration','Direction artistique','Photographie'],
-      p2k: '<b>Paris</b>Food lab · Coffee shop · Épicerie', p2: "Un food lab et coffee shop d'inspiration coréenne à Paris. Une identité complète qui se décline partout : de l'enseigne à la bouteille de sauce, du menu à la carte de fidélité.", p2s: ['Branding','Signalétique','Packaging','Menus','Affiches','Photographie'],
+      p1k: '<b>Buenos Aires</b>Boulangerie-pâtisserie coréenne', p1: "Une boulangerie-pâtisserie coréenne à Buenos Aires. Packaging de Noël, étiquettes cadeaux et photos produit qui donnent envie d'ouvrir la boîte tout de suite.", p1s: ['Packaging','Illustration','Direction artistique','Photographie'],
+      p2k: '<b>Paris</b>Food lab · Coffee shop · Épicerie', p2: "Un food lab et coffee shop d'inspiration asiatique à Paris, entre fusion asiatique et française. Une identité complète qui se décline partout : de l'enseigne à la bouteille de sauce, du menu à la carte de fidélité.", p2s: ['Branding','Signalétique','Packaging','Menus','Affiches','Photographie'],
       p3k: '<b>Autour du monde</b>Cafés · Restaurants', p3: "Un travail personnel pour cafés et restaurants. Couleur, texture et lumière naturelle : des photos qui donnent envie de s'asseoir et de commander.", p3s: ['Photographie','Stylisme culinaire','Direction artistique'],
       p4h: 'votre marque ?', p4k: '<b>À qui le tour ?</b>Réserver une table',
       words: ['Branding','Packaging','Photographie','Naming','Stratégie de marque','Direction artistique','Menus','Supports imprimés','Réseaux sociaux','Signalétique','Web design'],
