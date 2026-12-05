@@ -260,12 +260,14 @@ h1,h2,h3{text-wrap:balance}
 #carte .sub{margin-bottom:0}
 .frame{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
 .frame path{fill:none;stroke:#e40501;stroke-opacity:.7;stroke-linecap:round;stroke-linejoin:round}
-.menu-top{text-align:center;padding-bottom:clamp(8px,1.4vw,16px);margin-bottom:clamp(8px,1.4vw,16px);position:relative}
+.menu-top{text-align:center;padding-bottom:clamp(8px,1.4vw,16px);margin-bottom:clamp(16px,2.4vw,30px);position:relative}
 .menu-top .k{font:500 12px Inter,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--title)}
-.menu-top .h{font:600 var(--t2)/1.05 "Hanken Grotesk",sans-serif;letter-spacing:-.025em;color:var(--title);margin:4px 0 4px}
+.menu-top .h{margin:clamp(12px,1.6vw,22px) 0 8px;line-height:0}
+.menu-top .h img{width:calc(662*clamp(.5px,.066vw,.88px));max-width:100%;height:auto;display:inline-block}
 .menu-top p{margin:0;color:var(--title);font:italic 16px Inter,sans-serif}
-.menu-top .hint{justify-content:center;margin-top:8px;font-size:12.5px;color:var(--title);letter-spacing:.01em;display:flex;align-items:center;gap:8px}
-.menu-top .hint .tap{width:24px;height:22px;overflow:visible;margin-top:-4px}
+.menu-top .hint{justify-content:center;margin-top:6px;font-size:13px;color:var(--ink);letter-spacing:.01em;display:flex;align-items:center;gap:6px}
+.menu-top .hint .tap{width:14px;height:16px;overflow:visible;margin-top:-3px}
+.menu-top .hint .ink{stroke:var(--ink)}
 .tap .ink{fill:none;stroke:var(--title);stroke-linecap:round;stroke-linejoin:round;filter:url(#crayon)}
 .tap .tk{stroke-dasharray:30;stroke-dashoffset:30;animation:tk 3.4s ease-in-out infinite}
 .tap .pen{animation:pen 3.4s ease-in-out infinite}
@@ -277,8 +279,10 @@ h1,h2,h3{text-wrap:balance}
 .course:first-child{border-left:0;padding-left:0}
 .course:last-child{padding-right:0}
 .course h3{height:clamp(62px,5.8vw,78px);display:flex;align-items:flex-end;justify-content:flex-start;margin:0 0 8px;padding-bottom:4px}
-.course .lt{height:clamp(36px,3.3vw,44px);width:auto;max-width:100%;object-fit:contain;object-position:left bottom}
+.course .lt{height:calc(var(--h,140)*clamp(.36px,.036vw,.5px));width:auto;max-width:100%;object-fit:contain;object-position:left bottom}
 .course .lt.tall{height:clamp(48px,4.4vw,58px)}
+.course .lt.t-de{transform:translateX(clamp(8px,1.4vw,20px))}
+.course .lt.t-en2{transform:translateY(clamp(6px,.7vw,10px))}
 .course .lt.t-en{height:clamp(44px,4.3vw,55px);transform:rotate(2.5deg);transform-origin:left bottom}
 .course .lt.t-pl{height:clamp(56px,5.6vw,72px);transform:rotate(4deg);transform-origin:left bottom}
 .course .lt.t-ac{height:clamp(54px,5.4vw,70px)}
@@ -311,13 +315,14 @@ h1,h2,h3{text-wrap:balance}
 @keyframes drop{from{opacity:0;transform:translateY(-46px) scale(.3) rotate(0deg)}}
 @keyframes lift{to{opacity:0;transform:translateY(-20px) scale(.5)}}
 .sticker{position:absolute;pointer-events:none;z-index:2}
-.nam{display:flex;align-items:flex-end;gap:.32em;margin:clamp(22px,2.4vw,32px) 0 0 -2px;font-size:clamp(13px,1.1vw,16px)}
-.nam img{height:1.55em;width:auto;transform-origin:50% 100%;animation:chomp 2.6s cubic-bezier(.3,0,.3,1) infinite}
-.nam img:nth-child(2){animation-delay:.22s;margin-bottom:.35em}
-.nam img:nth-child(3){animation-delay:.44s}
+.nam{display:flex;flex-direction:column;align-items:flex-start;gap:.15em;margin:clamp(20px,2.2vw,30px) 0 0 2px;font-size:clamp(13px,1.1vw,16px)}
+.nam img{height:2em;opacity:.85;width:auto;transform-origin:50% 100%;animation:nibble 3.6s ease-in-out infinite}
+.nam img:nth-child(2){animation-delay:.4s;margin-left:1.5em}
+.nam img:nth-child(3){animation-delay:.8s;margin-left:.2em}
+@keyframes nibble{0%,30%,100%{transform:none}10%{transform:translateY(-2px) rotate(-3deg)}20%{transform:translateY(0) rotate(1.5deg)}}
 @keyframes chomp{0%,40%,100%{transform:none}8%{transform:translateY(-.55em) rotate(-7deg) scale(1.06)}16%{transform:translateY(0) scale(1.08,.84)}24%{transform:translateY(-.15em) scale(.97,1.04)}32%{transform:none}}
 .label{left:-4%;bottom:-6%;width:150px;box-shadow:0 14px 24px -16px rgba(0,0,0,.45);animation:float 6s ease-in-out infinite}
-.yum{right:1%;top:-190px;width:126px;animation:bob 4.5s ease-in-out infinite}
+.wine{right:3%;top:-112px;width:230px;transform-origin:30% 30%;animation:bob 4.5s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-8deg) translateY(-6px)}}
 @keyframes float{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-4deg) translateY(-10px)}}
 .peek{position:fixed;left:0;top:0;width:auto;height:auto;max-width:clamp(240px,24vw,340px);max-height:min(380px,62vh);border-radius:4px;background:#fff;padding:10px 10px 40px;pointer-events:none;z-index:20;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-6deg);transition:opacity .25s,transform .35s cubic-bezier(.2,1.3,.4,1);box-shadow:0 30px 50px -24px rgba(60,40,20,.55),0 2px 6px rgba(0,0,0,.08)}
@@ -383,6 +388,22 @@ h1,h2,h3{text-wrap:balance}
 @keyframes squeeze{0%,50%,100%{transform:none}18%{transform:rotate(-7deg) translateY(-4px)}30%{transform:rotate(-7deg) translateY(-4px) scale(.97,1.03)}42%{transform:rotate(2deg)}}
 @keyframes poke{0%,50%,100%{transform:none}18%{transform:translateX(-7px) rotate(-2deg)}30%{transform:translateX(-7px) rotate(-2deg)}42%{transform:translateX(2px)}}
 @keyframes breathe{0%,100%{transform:rotate(-3deg) scale(.98)}50%{transform:rotate(3deg) scale(1.03)}}
+.art.cloche{height:124px;aspect-ratio:520/437;--o:1.6s}
+.art.cloche.again{--o:.05s}
+.art.cloche .lid{transform-origin:85.7% 54.3%}
+.steps.in .art.cloche .lid{animation:lidopen 1s ease-in-out var(--o) both,lidpeek 3.6s ease-in-out calc(var(--o) + 1s) infinite}
+.steps.in .art.cloche .sm{animation:steam 4.5s ease-in-out calc(var(--k)*-1.5s) infinite}
+.art.cloche .s1{--k:0;transform-origin:31.7% 46.6%}.art.cloche .s2{--k:1;transform-origin:36.6% 34.7%}.art.cloche .s3{--k:2;transform-origin:43.3% 45.6%}
+@keyframes lidopen{0%{transform:rotate(-10deg) translateY(1.5%)}55%{transform:rotate(3deg) translateY(-3%)}80%{transform:rotate(-1deg)}100%{transform:none}}
+@keyframes lidpeek{0%,100%{transform:none}30%{transform:rotate(-5deg) translateY(1%)}65%{transform:rotate(2deg) translateY(-3%)}}
+@keyframes steam{0%,100%{transform:none}50%{transform:translateY(-1%) skewX(-4deg)}}
+.art.truck{height:auto;width:min(100%,200px);aspect-ratio:520/255;margin-left:-6px}
+.art.truck .w1{transform-origin:31.45% 81.33%}.art.truck .w2{transform-origin:75.35% 79.08%}
+.steps.in .art.truck .wh{animation:wheelspin 3.2s linear infinite}
+.art.truck .smk{transform-origin:4.6% 75.5%}
+.steps.in .art.truck .smk{animation:puff 4s ease-in-out infinite}
+@keyframes wheelspin{to{transform:rotate(360deg)}}
+@keyframes puff{0%,55%,100%{transform:none}25%{transform:rotate(-28deg)}}
 @media (prefers-reduced-motion:reduce){.art img{animation:none!important;opacity:1!important}}
 
 .step .n{font:800 var(--t2)/1 "Hanken Grotesk",sans-serif;color:var(--ink);display:inline-block;transition:transform .4s cubic-bezier(.2,1.4,.4,1),color .3s}
@@ -457,7 +478,7 @@ footer{padding-block:30px calc(24px + env(safe-area-inset-bottom,0px))}
 .legal{margin-top:18px;padding-top:14px;border-top:1px solid #e3dccf;font-size:12px;color:var(--soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 @media (max-width:1100px){.label{display:none}}
-@media (max-width:1320px){.yum{right:0}}
+@media (max-width:1320px){.wine{right:0}}
 @media (max-width:900px){
  .chef-cols{grid-template-columns:1fr}
  .heart{justify-self:center}
@@ -486,7 +507,7 @@ footer{padding-block:30px calc(24px + env(safe-area-inset-bottom,0px))}
  .phead{grid-template-columns:minmax(0,1fr) auto 40px}
  .phead h3{grid-column:1}.picon{grid-column:2}.phead .plus{grid-column:3}
  .picon img{width:36px}
- .yum{display:none}
+ .wine{display:none}
  .printer .yay{right:-8px;width:120px}
  .chef-cols p{text-align:left;hyphens:manual;font-size:16px;line-height:1.65}
  .book{gap:46px}
@@ -594,10 +615,11 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
           <div class="strip">
             <img style="--i:0" src="img/ondo-1.jpg" alt="ondo shop sign under the glass roof" loading="lazy">
             <img style="--i:1" src="img/ondo-2.jpg?v=2" alt="ondo shop windows with drink posters" loading="lazy">
-            <img style="--i:2" src="img/ondo-5.jpg?v=2" alt="ondo bottled drinks with illustrated labels" loading="lazy">
-            <img style="--i:3" src="img/ondo-3.jpg" alt="ondo menu on a clipboard" loading="lazy">
-            <img style="--i:4" src="img/ondo-4.jpg?v=2" alt="ondo loyalty cards in front of the shop" loading="lazy">
-            <img style="--i:5" src="img/ondo-6.jpg?v=2" alt="Goma latte poster for ondo" loading="lazy">
+            <img style="--i:2" src="img/ondo-9.jpg" alt="ondo coffee bag with the hand-drawn our special grains label" loading="lazy">
+            <img style="--i:3" src="img/ondo-5.jpg?v=2" alt="ondo bottled drinks with illustrated labels" loading="lazy">
+            <img style="--i:4" src="img/ondo-3.jpg" alt="ondo menu on a clipboard" loading="lazy">
+            <img style="--i:5" src="img/ondo-4.jpg?v=2" alt="ondo loyalty cards in front of the shop" loading="lazy">
+            <img style="--i:6" src="img/ondo-6.jpg?v=2" alt="Goma latte poster for ondo" loading="lazy">
           </div>
         </div></div></div>
       </article>
@@ -617,7 +639,7 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
             <img style="--i:7" src="img/ph-8.jpg?v=2" alt="Raspberry and matcha cake slices" loading="lazy">
             <img style="--i:8" src="img/ph-9.jpg?v=2" alt="Citrus salad with burrata" loading="lazy">
             <img style="--i:9" src="img/ph-10.jpg?v=2" alt="Roasted carrots served on a tray" loading="lazy">
-            <img style="--i:10" src="img/ph-11.jpg?v=2" alt="Crispy chicken in a cast-iron pot" loading="lazy">
+            <img style="--i:10" src="img/ph-12.jpg" alt="Warm café counter under glowing globe lamps" loading="lazy">
           </div>
         </div></div></div>
       </article>
@@ -636,8 +658,8 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
     <div class="steps">
       <div class="step rv"><div class="ic"><div class="art apples" style="--j:0"><img src="img/rec1-rim.png" alt=""><img class="bk" src="img/rec1-basket.png" alt=""><img class="ap a2" src="img/rec1-a2.png" alt=""><img class="ap a3" src="img/rec1-a3.png" alt=""><img class="ap a1" src="img/rec1-a1.png" alt=""></div></div><div class="n">01</div><h3>Les ingrédients</h3><small>Discovery &amp; briefing</small><p>We get to know <b>your brand</b>, <b>your story</b>, <b>your goals</b> and <b>your needs</b> to build a clear <b>creative direction</b>.</p></div>
       <div class="step rv" style="--d:.12s"><div class="ic"><div class="art pan" style="--j:1"><img class="pn" src="img/rec2-pan.png" alt=""><img class="eg" src="img/rec2-egg.png" alt=""><img class="fk" src="img/rec2-fork.png" alt=""><img class="mu" src="img/rec2-mutti.png" alt=""><img class="sp" src="img/rec2-spark.png" alt=""><img class="dd d1" src="img/rec2-d1.png" alt=""><img class="dd d2" src="img/rec2-d2.png" alt=""><img class="dd d3" src="img/rec2-d3.png" alt=""></div></div><div class="n">02</div><h3>La cuisson</h3><small>Creation &amp; development</small><p>We turn <b>ideas</b> into <b>concepts</b> through research, moodboards and visual exploration, shaping the identity step by step.</p></div>
-      <div class="step rv" style="--d:.24s"><div class="ic"><img src="img/thumb.png" alt="" style="--j:2"></div><div class="n">03</div><h3>Le service</h3><small>Review &amp; refinement</small><p>We <b>present the work</b>, gather <b>your feedback</b> and <b>refine every detail</b> until everything feels <b>right</b> and <b>consistent</b>.</p></div>
-      <div class="step rv" style="--d:.36s"><div class="ic"><img src="img/truck.png" alt="" style="--j:3"></div><div class="n">04</div><h3>À table !</h3><small>Final delivery</small><p>Once approved, <b>we prepare</b> and <b>deliver all final assets</b>, guidelines and files, ready <b>to bring your brand to life</b>.</p></div>
+      <div class="step rv" style="--d:.24s"><div class="ic"><div class="art cloche" style="--j:2"><img class="sm s1" src="img/rec3-s1.png" alt=""><img class="sm s2" src="img/rec3-s2.png" alt=""><img class="sm s3" src="img/rec3-s3.png" alt=""><img src="img/rec3-plate.png" alt=""><img class="lid" src="img/rec3-lid.png" alt=""></div></div><div class="n">03</div><h3>Le service</h3><small>Review &amp; refinement</small><p>We <b>present the work</b>, gather <b>your feedback</b> and <b>refine every detail</b> until everything feels <b>right</b> and <b>consistent</b>.</p></div>
+      <div class="step rv" style="--d:.36s"><div class="ic"><div class="art truck" style="--j:3"><img class="smk" src="img/rec4-smoke.png" alt=""><img class="dsh" src="img/rec4-dash.png" alt=""><img src="img/rec4-body.png" alt=""><img class="wh w1" src="img/rec4-w1.png" alt=""><img class="wh w2" src="img/rec4-w2.png" alt=""></div></div><div class="n">04</div><h3>À table !</h3><small>Final delivery</small><p>Once approved, <b>we prepare</b> and <b>deliver all final assets</b>, guidelines and files, ready <b>to bring your brand to life</b>.</p></div>
     </div>
   </div>
 </section>
@@ -649,15 +671,15 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
   <div class="wrap">
     <div class="rv"><h2 id="carte-t">Notre carte</h2><p class="sub">What we can cook up for your brand.</p></div>
     <div class="carte-wrap">
-      <img class="sticker yum hand" src="img/yummy.png" alt="">
+      <img class="sticker wine" src="img/wine-2.png" alt="">
       <div class="menu rv"><svg class="frame" aria-hidden="true"><path class="w" stroke-width="2.4"/><path class="l" stroke-width="3.2"/></svg>
         <div class="menu-top">
-          <div class="h">composez votre menu</div>
-          <div class="hint" id="hint"><svg class="tap" viewBox="0 0 44 40" aria-hidden="true"><filter id="crayon"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.4"/></filter><path class="ink" stroke-width="1.7" d="M8 6 L30 6 L30 36 L8 36 Z"/><path class="ink tk" stroke-width="1.8" d="M12 21 C14 22 15.5 25 17 28 C19.5 22 22 17 26 12"/><g class="pen"><path class="ink" stroke-width="1.6" d="M1 -4 L12 -22 L15 -20 L4 -2 L0 0 Z"/></g></svg><span>tap a dish to add it</span></div>
+          <h3 class="h"><img class="hand" src="img/h3-composez.png" alt="composez votre menu"></h3>
+          <div class="hint" id="hint"><svg class="tap" viewBox="9 9 20 22" aria-hidden="true"><filter id="crayon"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.4"/></filter><path class="ink" stroke-width="2.2" d="M12 21 C14 22 15.5 25 17 28 C19.5 22 22 17 26 12"/></svg><span>tap a dish</span></div>
         </div>
         <div class="courses">
           <div class="course">
-            <h3><img class="lt t-en hand write" src="img/t-entrees.png?v=3" alt="Les entrées"></h3>
+            <h3><img class="lt t-en2 hand" style="--h:112" src="img/h3-entrees.png" alt="Les entrées"></h3>
             <ul>
               <li style="--k:0"><button class="dish" aria-pressed="false"><b>Naming</b><i>a name worth repeating</i></button></li>
               <li style="--k:1"><button class="dish" aria-pressed="false"><b>Brand strategy</b><i>the recipe behind it</i></button></li>
@@ -665,23 +687,23 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
             </ul>
           </div>
           <div class="course">
-            <h3><img class="lt tall t-pl hand write" style="--d:.15s" src="img/t-plats.png?v=3" alt="Les plats principaux"></h3>
+            <h3><img class="lt hand" style="--h:127" src="img/h3-plats.png" alt="Les plats principaux"></h3>
             <ul>
-              <li style="--k:0"><button class="dish" aria-pressed="false" data-img="c-branding"><b>Branding</b><i>logo, identity &amp; illustration</i></button></li>
+              <li style="--k:0"><button class="dish" aria-pressed="false" data-img="c-branding-2"><b>Branding</b><i>logo, identity &amp; illustration</i></button></li>
               <li style="--k:1"><button class="dish" aria-pressed="false" data-img="c-packaging"><b>Packaging</b><i>boxes, bags, jars, bottles</i></button></li>
               <li style="--k:2"><button class="dish" aria-pressed="false" data-img="c-photo"><b>Photography</b><i>food that looks like it tastes</i></button></li>
             </ul>
           </div>
           <div class="course">
-            <h3><img class="lt tall t-ac hand write" style="--d:.3s" src="img/t-accomp.png?v=3" alt="Les accompagnements"></h3>
+            <h3><img class="lt hand" style="--h:155" src="img/h2-accomp.png" alt="Les accompagnements"></h3>
             <ul>
               <li style="--k:0"><button class="dish" aria-pressed="false" data-img="c-menus"><b>Menus</b><i>easy to read, hard to forget</i></button></li>
               <li style="--k:1"><button class="dish" aria-pressed="false" data-img="c-print"><b>Print materials</b><i>cards, flyers, stickers &amp; more</i></button></li>
             </ul>
-            <span class="nam" aria-hidden="true"><img class="hand" src="img/nam1.png" alt=""><img class="hand" src="img/nam2.png" alt=""><img class="hand" src="img/nam1.png" alt=""></span>
+            <span class="nam" aria-hidden="true"><img class="hand" src="img/h3-nam1.png" alt=""><img class="hand" src="img/h3-nam2.png" alt=""><img class="hand" src="img/h3-nam3.png" alt=""></span>
           </div>
           <div class="course">
-            <h3><img class="lt tall hand write" style="--d:.45s" src="img/t-desserts.png?v=3" alt="Les desserts"></h3>
+            <h3><img class="lt t-de hand" style="--h:160" src="img/h4-desserts.png" alt="Les desserts"></h3>
             <ul>
               <li style="--k:0"><button class="dish" aria-pressed="false" data-img="c-social"><b>Social media assets</b><i>posts &amp; stories</i></button></li>
               <li style="--k:1"><button class="dish" aria-pressed="false" data-img="c-signage"><b>Signage</b><i>shopfronts &amp; boards</i></button></li>
@@ -779,6 +801,12 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
   document.documentElement.style.setProperty('--rough', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
 
   // reveal on scroll
+  const cl = document.querySelector('.art.cloche');
+  if (cl && !reduce) { const lid = cl.querySelector('.lid'); let busy = false;
+    const reopen = () => { if (busy) return; busy = true; const cur = getComputedStyle(lid).transform; lid.style.animation = 'none';
+      lid.animate([{ transform: cur === 'none' ? 'none' : cur }, { transform: 'rotate(-6deg) translateY(1%)', offset: .38 }, { transform: 'rotate(2deg) translateY(-2.5%)', offset: .72 }, { transform: 'none' }], { duration: 1700, easing: 'cubic-bezier(.45,0,.35,1)' })
+        .finished.then(() => { lid.style.animation = 'lidpeek 3.6s ease-in-out infinite'; busy = false; }); };
+    const st3 = cl.closest('.step'); st3.addEventListener('mouseenter', reopen); st3.addEventListener('click', reopen); }
   const ap = document.querySelector('.art.apples');
   if (ap) { const replay = () => { ap.classList.add('again'); ap.querySelectorAll('.a1,.a2,.a3,.bk').forEach(i => { i.style.animation = 'none'; void i.offsetWidth; i.style.animation = ''; }); }; const st1 = ap.closest('.step'); st1.addEventListener('mouseenter', replay); st1.addEventListener('click', replay); }
   document.querySelectorAll('.step').forEach(st => st.addEventListener('click', () => { const on = !st.classList.contains('on'); document.querySelectorAll('.step.on').forEach(x => x.classList.remove('on')); st.classList.toggle('on', on); }));
@@ -954,7 +982,7 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
       p3h: 'photographie', rc: ['VOTRE COMMANDE EST EN PRÉPARATION,<br>GARDEZ BIEN VOTRE TICKET','TABLE','LIEU','COMMANDE','CHEF','DATE','VOTRE NUMÉRO DE COMMANDE'], p4h: 'votre marque', p4k: 'bientôt',
       words: ['Branding','Direction artistique','Stratégie de marque','Menus','Supports imprimés','Photographie','Packaging','Naming'],
       phrase: "Fait maison à Paris · Inspiré par l'artisanat latino-américain · Servi avec amour aux cafés, restaurants et boulangeries ·",
-      carte: 'Ce qu’on peut cuisiner pour votre marque.', menuP: 'Choisissez vos plats, on les prépare ensemble.', hint: 'choisissez un plat pour l’ajouter',
+      carte: 'Ce qu’on peut cuisiner pour votre marque.', hint: 'choisissez un plat', menuP: 'Choisissez vos plats, on les prépare ensemble.',
       dishes: [["Naming","un nom qu'on a envie de répéter"],["Stratégie de marque","la recette derrière tout ça"],["Direction artistique","une image cohérente, toujours"],["Branding","logo, identité &amp; illustration"],["Packaging","boîtes, sacs, bocaux, bouteilles"],["Photographie","aussi bon en photo qu'en vrai"],["Menus","faciles à lire, impossibles à oublier"],["Supports imprimés","cartes, flyers, stickers &amp; plus"],["Réseaux sociaux","posts &amp; stories"],["Signalétique","devantures &amp; ardoises"],["Demandes spéciales","demandez au chef"]],
       empty: 'Votre commande est vide. Service compris, prix sur demande.', order: 'Votre commande :', btn: 'Commander', pre: "Bonjour Clara ! J'aimerais commander : ",
       rec: 'Notre méthode.', steps: [['Découverte & brief',"On apprend à connaître <b>votre marque</b>, <b>votre histoire</b>, <b>vos objectifs</b> et <b>vos besoins</b> pour définir une <b>direction créative</b> claire."],['Création & développement',"On transforme les <b>idées</b> en <b>concepts</b> grâce à la recherche, aux moodboards et à l'exploration visuelle, pour façonner l'identité étape par étape."],['Retours & ajustements',"On <b>présente le travail</b>, on récolte <b>vos retours</b> et on <b>peaufine chaque détail</b> jusqu'à ce que tout soit <b>juste</b> et <b>cohérent</b>."],['Livraison finale',"Une fois tout validé, <b>on prépare</b> et <b>on livre tous les fichiers finaux</b> avec le guide de marque, prêts <b>à donner vie à votre marque</b>."]],
