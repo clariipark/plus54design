@@ -892,6 +892,9 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
     const pv = mk('prev', 'M12.5 4 L6.5 10 L12.5 16', -1, 'Previous photos'), nx = mk('next', 'M7.5 4 L13.5 10 L7.5 16', 1, 'Next photos');
     const upd = () => { pv.hidden = st.scrollLeft < 8; nx.hidden = st.scrollLeft + st.clientWidth > st.scrollWidth - 8; };
     st.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); st.querySelectorAll('img').forEach(i => i.addEventListener('load', upd)); upd();
+    // always start at the first photo after a reload or coming back to the page
+    const rs = () => { st.scrollTo({ left: 0, behavior: 'instant' }); upd(); };
+    rs(); addEventListener('load', () => { rs(); setTimeout(rs, 0); }); addEventListener('pageshow', e => { if (e.persisted) rs(); });
   });
 
   const peek = document.getElementById('peek');
