@@ -36,6 +36,8 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 img,video{max-width:100%;display:block}
+/* photos stay put: no save/copy menu, no long-press preview, no dragging */
+img,video{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .band{padding-block:clamp(56px,8vw,120px);position:relative}
@@ -896,6 +898,10 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
     const rs = () => { st.scrollTo({ left: 0, behavior: 'instant' }); upd(); };
     rs(); addEventListener('load', () => { rs(); setTimeout(rs, 0); }); addEventListener('pageshow', e => { if (e.persisted) rs(); });
   });
+
+  const noImg = e => { if (e.target instanceof HTMLImageElement || e.target instanceof HTMLVideoElement) e.preventDefault(); };
+  document.addEventListener('contextmenu', noImg); document.addEventListener('dragstart', noImg);
+  document.querySelectorAll('img').forEach(i => { i.draggable = false; });
 
   const peek = document.getElementById('peek');
   let px = 0, py = 0;
