@@ -749,10 +749,10 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
         <input type="hidden" name="_subject" value="Nuevo pedido en +54 Design">
         <p hidden><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
         <div class="row2">
-          <label class="fld"><input id="f-name" name="name" autocomplete="name" placeholder=" " required><span>Name</span></label>
-          <label class="fld"><input id="f-mail" name="email" type="email" autocomplete="email" placeholder=" " required><span>Email address</span></label>
+          <label class="fld"><input id="f-name" name="name" autocomplete="name" enterkeyhint="next" placeholder=" " required><span>Name</span></label>
+          <label class="fld"><input id="f-mail" name="email" type="email" autocomplete="email" enterkeyhint="next" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" placeholder=" " required><span>Email address</span></label>
         </div>
-        <label class="fld"><input id="f-biz" name="business" autocomplete="organization" placeholder=" "><span>Your café, bakery or restaurant</span></label>
+        <label class="fld"><input id="f-biz" name="business" autocomplete="organization" enterkeyhint="next" placeholder=" "><span>Your café, bakery or restaurant</span></label>
         <div>
           <div class="qlbl">I'm hungry for</div>
           <div class="chips" id="chips">
@@ -964,6 +964,20 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
     set('r-biz', f.business.value.trim() || '—');
     set('r-course', f.course.value);
   });
+
+  // Enter (or "next" on the phone keyboard) saves the field and jumps to the next one:
+  // name → email → café → "I'm hungry for" → message. Picking a dish there jumps to the message.
+  const msgBox = document.getElementById('f-msg');
+  const goTo = el => { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); };
+  const flow = [f.name, f.email, f.business];
+  flow.forEach((el, i) => el.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    if (!el.checkValidity()) { el.reportValidity(); return; }
+    el.value = el.value.trim(); f.dispatchEvent(new Event('input'));
+    goTo(flow[i + 1] || f.querySelector('#chips input:checked'));
+  }));
+  f.querySelectorAll('#chips input').forEach(r => r.addEventListener('click', () => setTimeout(() => goTo(msgBox), 250)));
 
   // send: Formspree receives the order and emails it to Clara.
   // If the form service can't be reached (e.g. local preview), the order opens in WhatsApp instead.
