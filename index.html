@@ -183,12 +183,16 @@ h1,h2,h3{text-wrap:balance}
 #work{padding-top:clamp(44px,5.5vw,80px)}
 .work-head{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(10px,1.2vw,16px);margin-bottom:clamp(30px,3.6vw,48px)}
 .bon-title{width:clamp(280px,36vw,500px)}
-.wmk{position:relative;display:inline-block;line-height:0}
-.wmk .tik{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wmk{position:relative;display:inline-block;line-height:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wmk .tik,.wmk .uline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .js .wmk .tik{opacity:0;transform:scale(.3)}
+.js .wmk .uline{clip-path:inset(0 100% 0 0)}
+.js .wmk .hw.in ~ .uline{animation:uline 1.5s cubic-bezier(.45,.05,.55,.95) .4s forwards}
+@keyframes uline{to{clip-path:inset(0 0 0 0)}}
 /* "We make cool stuff" stays still; only the three little dashes pop in */
 .js .wmk .write.hw{-webkit-mask:none;mask:none;animation:none}
-.js .wmk .hw.in ~ .tik{animation:tikpop .45s cubic-bezier(.3,1.6,.5,1) calc(.4s + var(--t)*.3s) forwards}
+.js .wmk .hw.in ~ .tik{animation:tikpop .45s cubic-bezier(.3,1.6,.5,1) calc(2s + var(--t)*.3s) forwards,tikjoy .8s ease-in-out 3.25s}
+@keyframes tikjoy{0%,100%{transform:none}30%{transform:scale(1.3) rotate(-8deg)}60%{transform:scale(.9) rotate(4deg)}80%{transform:scale(1.05)}}
 @keyframes tikpop{to{opacity:1;transform:none}}
 .work-head p{margin:0;color:var(--soft);font-size:15px}
 .plist{border-top:1px solid var(--hair)}
@@ -536,7 +540,7 @@ footer{padding-block:30px calc(24px + env(safe-area-inset-bottom,0px))}
 }
 @media (hover:none){.peek,.fan{display:none}}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .course li,.strip img,.js .step .ic img{opacity:1;transform:none}.js .write{clip-path:none;-webkit-mask:none;mask:none}.js .wmk .tik{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .course li,.strip img,.js .step .ic img{opacity:1;transform:none}.js .write{clip-path:none;-webkit-mask:none;mask:none}.js .wmk .tik{opacity:1;transform:none}.js .wmk .uline{clip-path:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -607,7 +611,7 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
 <section class="band sand grain" id="work" aria-labelledby="bon-t">
   <div class="wrap">
     <div class="work-head">
-      <h2 id="bon-t"><span class="wmk"><img class="bon-title hand write hw" src="img/we-make-text.png" alt="We make cool stuff"><img class="tik" src="img/we-make-1.png" alt="" style="--t:0;transform-origin:94.4% 14%"><img class="tik" src="img/we-make-2.png" alt="" style="--t:1;transform-origin:97.6% 23%"><img class="tik" src="img/we-make-3.png" alt="" style="--t:2;transform-origin:97.6% 46%"></span></h2>
+      <h2 id="bon-t"><span class="wmk"><img class="bon-title hand write hw" src="img/we-make-word.png" alt="We make cool stuff"><img class="uline" src="img/we-make-line.png" alt=""><img class="tik" src="img/we-make-1.png" alt="" style="--t:0;transform-origin:94.4% 14%"><img class="tik" src="img/we-make-2.png" alt="" style="--t:1;transform-origin:97.6% 23%"><img class="tik" src="img/we-make-3.png" alt="" style="--t:2;transform-origin:97.6% 46%"></span></h2>
       <p class="rv">Selected projects, served fresh from our kitchen.</p>
     </div>
     <div class="plist">
@@ -841,6 +845,8 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
     // handwritten titles: write again every time they come back into view
     const hio = new IntersectionObserver(es => es.forEach(e => { const w = e.target.querySelector('.hw'); if (e.intersectionRatio >= .6) w.classList.add('in'); else if (!e.isIntersecting) w.classList.remove('in'); }), {threshold:[0,.6]});
     document.querySelectorAll('.write.hw').forEach(w => hio.observe(w.parentElement));
+    // tap / click the title to replay its animation
+    document.querySelectorAll('.wmk').forEach(k => k.addEventListener('click', () => { const w = k.querySelector('.hw'); w.classList.remove('in'); void k.offsetWidth; w.classList.add('in'); }));
   } else document.querySelectorAll('.rv,.write,.steps').forEach(el => el.classList.add('in'));
 
   // ticker: services one way (pushed by scroll), a long phrase gliding the other way
