@@ -187,11 +187,11 @@ h1,h2,h3{text-wrap:balance}
 .wmk .tik,.wmk .uline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .js .wmk .tik{opacity:0;transform:scale(.3)}
 .js .wmk .uline{clip-path:inset(0 100% 0 0)}
-.js .wmk .hw.in ~ .uline{animation:uline 1.5s cubic-bezier(.45,.05,.55,.95) .4s forwards}
+.js .wmk .hw.in ~ .uline{animation:uline 2.2s cubic-bezier(.2,.25,.5,1) forwards}
 @keyframes uline{to{clip-path:inset(0 0 0 0)}}
 /* "We make cool stuff" stays still; only the three little dashes pop in */
 .js .wmk .write.hw{-webkit-mask:none;mask:none;animation:none}
-.js .wmk .hw.in ~ .tik{animation:tikpop .45s cubic-bezier(.3,1.6,.5,1) calc(2s + var(--t)*.3s) forwards,tikjoy .8s ease-in-out 3.25s}
+.js .wmk .hw.in ~ .tik{animation:tikpop .45s cubic-bezier(.3,1.6,.5,1) calc(1.85s + var(--t)*.3s) forwards,tikjoy .8s ease-in-out 3s 2}
 @keyframes tikjoy{0%,100%{transform:none}30%{transform:scale(1.3) rotate(-8deg)}60%{transform:scale(.9) rotate(4deg)}80%{transform:scale(1.05)}}
 @keyframes tikpop{to{opacity:1;transform:none}}
 .work-head p{margin:0;color:var(--soft);font-size:15px}
@@ -440,8 +440,8 @@ form{display:grid;gap:26px}
 .fld{position:relative;display:block}
 .fld input,.fld select,.fld textarea{font:17px Inter,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #cfc6b5;padding:24px 0 10px;width:100%;border-radius:0;appearance:none}
 .fld textarea{min-height:110px;resize:vertical}
-.fld textarea::placeholder{color:transparent;transition:color .3s}
-.fld textarea:focus::placeholder{color:#b3aca1}
+.fld textarea::placeholder{color:#b3aca1;transition:color .3s}
+.fld textarea+span{top:0;font-size:12.5px;color:var(--ink);letter-spacing:.04em}
 .fld span{position:absolute;left:0;top:24px;font-size:16px;color:var(--soft);pointer-events:none;transition:top .3s,font-size .3s,color .3s}
 .fld input:focus+span,.fld input:not(:placeholder-shown)+span,.fld textarea:focus+span,.fld textarea:not(:placeholder-shown)+span,.fld.sel span{top:0;font-size:12.5px;color:var(--ink);letter-spacing:.04em}
 .fld::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
@@ -769,7 +769,7 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
             <label><input type="radio" name="course" value="Photography"><span>Photography</span></label>
           </div>
         </div>
-        <label class="fld"><textarea id="f-msg" name="message" placeholder="Hi Clara! We're opening this spring and we'd love a logo, a menu and some cute packaging." required></textarea><span>Leave a message</span></label>
+        <label class="fld"><textarea id="f-msg" name="message" placeholder="Hi Clara! I'm opening a café this spring and I'd love a logo and a full brand identity." required></textarea><span>Leave a message</span></label>
         <div><button class="btn" type="submit">Send my order <i class="arr" aria-hidden="true"></i></button></div>
         <p class="done" id="f-done" hidden></p>
       </form>
@@ -899,7 +899,21 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
   document.querySelectorAll('.strip').forEach(st => {
     const w = document.createElement('div'); w.className = 'swrap'; st.before(w); w.append(st);
     const mk = (cls, d, dir, lbl) => { const b = document.createElement('button'); b.className = 'sarr ' + cls; b.type = 'button'; b.setAttribute('aria-label', lbl); b.innerHTML = chev(d);
-      b.addEventListener('click', () => st.scrollBy({ left: dir * st.clientWidth * .8, behavior: 'smooth' })); w.append(b); return b; };
+      b.addEventListener('click', () => glide(dir)); w.append(b); return b; };
+    // gentle glide to the next / previous photo (snap paused while it moves)
+    let raf = 0;
+    const glide = dir => {
+      const max = st.scrollWidth - st.clientWidth, from = st.scrollLeft, want = from + dir * st.clientWidth * .8;
+      const stops = [...st.querySelectorAll('img')].map(i => Math.min(max, i.offsetLeft - st.offsetLeft)).concat(max);
+      let to = stops.filter(x => dir > 0 ? x > from + 8 : x < from - 8).sort((a, b) => Math.abs(a - want) - Math.abs(b - want))[0];
+      if (to === undefined) to = dir > 0 ? max : 0;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { st.scrollTo({ left: to, behavior: 'instant' }); return; }
+      cancelAnimationFrame(raf); st.style.scrollSnapType = 'none';
+      const dur = Math.min(1100, 600 + Math.abs(to - from) * .5), t0 = performance.now(), ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      const step = now => { const k = Math.min(1, (now - t0) / dur); st.scrollLeft = from + (to - from) * ease(k);
+        if (k < 1) raf = requestAnimationFrame(step); else { st.style.scrollSnapType = ''; upd(); } };
+      raf = requestAnimationFrame(step);
+    };
     const pv = mk('prev', 'M12.5 4 L6.5 10 L12.5 16', -1, 'Previous photos'), nx = mk('next', 'M7.5 4 L13.5 10 L7.5 16', 1, 'Next photos');
     const upd = () => { pv.hidden = st.scrollLeft < 8; nx.hidden = st.scrollLeft + st.clientWidth > st.scrollWidth - 8; };
     st.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); st.querySelectorAll('img').forEach(i => i.addEventListener('load', upd)); upd();
@@ -1062,6 +1076,13 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
   L.en = en;
   let lang = 'en';
   const T = () => L[lang];
+  // example message in the message box changes with the dish picked in "I'm hungry for"
+  const PH = {"en": ["Hi Clara! I'm opening a café this spring and I'd love a logo and a full brand identity.", "Hi Clara! Our bakery needs a new menu that's easy to read and looks like us.", "Hi Clara! We'd love cute boxes, stickers and bags for our cookies to take away.", "Hi Clara! We need new photos of our dishes and drinks for Instagram and our website."], "fr": ["Bonjour Clara ! J'ouvre un café au printemps et j'aimerais un logo et une identité complète.", "Bonjour Clara ! Notre boulangerie a besoin d'un nouveau menu, lisible et à notre image.", "Bonjour Clara ! On aimerait de jolies boîtes, stickers et sacs pour nos cookies à emporter.", "Bonjour Clara ! On a besoin de nouvelles photos de nos plats et boissons pour Instagram et le site."]};
+  const setPh = () => { const i = Math.max(0, $$('#chips input').findIndex(x => x.checked)); $('#f-msg').placeholder = PH[lang][i]; fitPh(); };
+  // make the box tall enough to show the whole example
+  const fitPh = () => { const m = $('#f-msg'); if (m.value) return; m.style.minHeight = ''; m.value = m.placeholder; const h = m.scrollHeight + 2; m.value = ''; m.style.minHeight = Math.max(110, h) + 'px'; };
+  addEventListener('resize', fitPh); addEventListener('load', fitPh); document.fonts && document.fonts.ready.then(fitPh);
+  $$('#chips input').forEach(x => x.addEventListener('change', setPh));
   const setLang = l => {
     lang = L[l] ? l : 'en'; const t = T();
     document.documentElement.lang = lang;
@@ -1080,7 +1101,7 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
     dishes.forEach((d, i) => { d.querySelector('b').textContent = t.dishes[i][0]; d.querySelector('i').innerHTML = t.dishes[i][1]; });
     $('#order-lbl').textContent = t.btn; renderOrder();
     $('#recette .sub').innerHTML = t.rec; $$('.step').forEach((st, i) => { st.querySelector('small').innerHTML = t.steps[i][0]; st.querySelector('p').innerHTML = t.steps[i][1]; });
-    $('#contact .sub').innerHTML = t.ct; const fs = $$('.fld span'); $('#f-msg').placeholder = t.ph; $$('#chips input').forEach((x, i) => { x.value = t.opts[i]; x.nextElementSibling.textContent = t.opts[i]; }); document.getElementById('r-course').textContent = $('#chips input:checked').value;
+    $('#contact .sub').innerHTML = t.ct; const fs = $$('.fld span'); setPh(); $$('#chips input').forEach((x, i) => { x.value = t.opts[i]; x.nextElementSibling.textContent = t.opts[i]; }); document.getElementById('r-course').textContent = $('#chips input:checked').value;
     fs[0].textContent = t.f[0]; fs[1].textContent = t.f[1]; fs[2].textContent = t.f[2]; $('.qlbl').textContent = t.f[3]; fs[3].textContent = t.f[4]; $('#f .btn').innerHTML = t.f[5];
     $$('.mnav a span').forEach((x, i) => x.textContent = t.mnav[i]);
     $('#burger-l').textContent = t.mb[document.documentElement.classList.contains('mopen') ? 1 : 0];
