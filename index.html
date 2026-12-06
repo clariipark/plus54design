@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>toujours plus</title>
+<title>+54 design</title>
+<link rel="canonical" href="https://plus54design.com/">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png?v=3">
 <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png?v=3">
 <link rel="shortcut icon" href="favicon.ico?v=3">
 <link rel="icon" type="image/png" sizes="180x180" href="img/apple-touch-icon.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png?v=4">
-<meta name="description" content="+54 Design: branding, packaging, art direction and photography for cafés, restaurants, bakeries and hospitality. Paris.">
+<meta name="description" content="+54 Design (plus54 design, cinquante quatre design): branding, menus, packaging, art direction and photography for cafés, restaurants, bakeries and hospitality. Paris.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://plus54design.com/">
 <meta property="og:site_name" content="+54 Design">
@@ -29,6 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "+54 Design", "alternateName": ["plus54 design", "plus54design", "plus 54 design", "+54", "cinquante quatre design", "54 design"], "url": "https://plus54design.com/", "logo": "https://plus54design.com/img/apple-touch-icon.png", "image": "https://plus54design.com/img/og-image-4.jpg", "description": "Branding, menus, packaging, art direction and photography for cafés, restaurants, bakeries and hospitality.", "founder": {"@type": "Person", "name": "Clara Park"}, "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"}, "areaServed": "Worldwide", "knowsLanguage": ["en", "fr", "es", "ko"], "sameAs": ["https://www.instagram.com/plus54design/"]}</script>
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{--t1:clamp(44px,6vw,84px);--t2:clamp(30px,3.6vw,48px);--t3:20px;--cream:#fffbf2;--sand:#f5f2ec;--paper:#fbf7ee;--title:#555555;--ink:#191919;--blue:#004aad;--soft:#6b6660;--hair:#ddd5c6;color-scheme:light}
@@ -571,7 +573,7 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
     <div class="mfoot"><span class="treats" aria-hidden="true"><img src="img/m-bread.png" alt="" style="--k:0;height:26px"><img src="img/m-latte.png" alt="" style="--k:1;height:38px"><img src="img/m-choux.png" alt="" style="--k:2;height:29px"><img src="img/m-strawberry.png" alt="" style="--k:3;height:40px"><img src="img/m-espresso.png" alt="" style="--k:4;height:29px"><img src="img/m-oatly.png?v=2" alt="" style="--k:5;height:36px"></span><img class="mlogo" src="img/logo.png" alt="+54"></div>
   </nav>
   <div class="wrap wide hero-head">
-    <h1 class="mark"><img class="logo" src="img/logo.png" alt="+54"><span>cinquante quatre design.</span></h1>
+    <h1 class="mark"><img class="logo" src="img/logo.png" alt="+54 Design"><span>cinquante quatre design.</span></h1>
     <div class="hh-r">
       <a class="dog" href="#contact" aria-label="Contact"><img src="img/contact.png" alt="Dog in a beret at a laptop: contact +54" class="hand"></a>
       <p class="tag"><span style="--i:0">Where</span><span style="--i:1">great</span><span style="--i:2">brands</span><span style="--i:3">are</span><span style="--i:4">served.</span></p>
@@ -855,10 +857,12 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
     const one = `<span>${words.map((w, i) => `<b>${w}</b><i class="sep c${i % 2 + 1}"></i>`).join('')}</span>`; r1.innerHTML = one + one;
   };
   if (!reduce) {
-    const rows = [[r1, 0, .38, true]]; let lastY = scrollY, boost = 0, sm = 0;
+    const rows = [[r1, 0, .38, true]]; let lastY = scrollY, boost = 0, sm = 0, go = 1, goT = 1;
+    // desktop: resting the cursor on the ticker gently pauses it
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) { const tk = document.querySelector('.ticker'); tk.addEventListener('mouseenter', () => goT = 0); tk.addEventListener('mouseleave', () => goT = 1); }
     const tick = () => {
-      const dy = scrollY - lastY; lastY = scrollY; boost = Math.min(1.6, boost * .96 + Math.abs(dy) * .012); sm += (boost - sm) * .06;
-      rows.forEach(r => { const w = r[0].scrollWidth / 2; if (!w) return; r[1] -= r[2] * (r[3] ? 1 + sm : 1); if (r[1] <= -w) r[1] += w; if (r[1] > 0) r[1] -= w; r[0].style.transform = `translate3d(${r[1].toFixed(2)}px,0,0)`; });
+      const dy = scrollY - lastY; lastY = scrollY; boost = Math.min(1.6, boost * .96 + Math.abs(dy) * .012); sm += (boost - sm) * .06; go += (goT - go) * .08;
+      rows.forEach(r => { const w = r[0].scrollWidth / 2; if (!w) return; r[1] -= r[2] * (r[3] ? 1 + sm : 1) * go; if (r[1] <= -w) r[1] += w; if (r[1] > 0) r[1] -= w; r[0].style.transform = `translate3d(${r[1].toFixed(2)}px,0,0)`; });
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
