@@ -133,7 +133,8 @@ h1,h2,h3{text-wrap:balance}
 .js .tag span{display:inline-block;animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.5s + var(--i)*.09s)}
 @keyframes up{from{opacity:0;transform:translateY(14px)}}
 .dog{width:calc(var(--lw)*.5);animation:bob 4s ease-in-out infinite;transform-origin:50% 90%}
-.dog:hover{animation:wiggle .6s ease-in-out infinite}
+.dog:hover{animation:dogsway 2.4s ease-in-out infinite}
+@keyframes dogsway{0%,100%{transform:none}30%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
 @keyframes wiggle{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
 .hero{position:relative;height:clamp(300px,48vw,700px);overflow:hidden;margin-inline:max(3.4vw,16px);background:#2a1d14 url(img/hero.jpg) center/cover}
@@ -225,7 +226,7 @@ h1,h2,h3{text-wrap:balance}
 .pitem.ph .strip img{height:clamp(300px,36vw,520px)}
 .svc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none;pointer-events:none}
 .svc li{font-size:11.5px;color:#736c63;border:1px solid #d9d1c4;border-radius:99px;padding:3px 11px;cursor:default}
-.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:none}
 .strip::-webkit-scrollbar{display:none}
 .swrap{position:relative;min-width:0}
 .sarr{position:absolute;top:50%;z-index:2;width:28px;height:28px;opacity:.78;border-radius:50%;border:1px solid var(--ink);background:var(--cream);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 20px -12px rgba(0,0,0,.45);transform:translateY(-50%);transition:opacity .3s,transform .4s cubic-bezier(.2,1.4,.4,1),background .25s,color .25s}
@@ -238,7 +239,7 @@ h1,h2,h3{text-wrap:balance}
 .pitem:not(.open) .sarr{opacity:0;pointer-events:none}
 .sarr.next:not([hidden]){animation:nudge 2.4s ease-in-out 1.2s 2}
 @keyframes nudge{0%,100%{translate:0}25%{translate:5px}50%{translate:0}75%{translate:5px}}
-.strip img{flex:none;height:clamp(220px,24vw,340px);width:auto;max-width:none;aspect-ratio:auto;object-fit:cover;scroll-snap-align:start;opacity:0;transform:translateY(30px) scale(.96);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.15s + var(--i,0)*.07s)}
+.strip img{flex:none;height:clamp(220px,24vw,340px);width:auto;max-width:none;object-fit:cover;scroll-snap-align:start;opacity:0;transform:translateY(30px) scale(.96);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.15s + var(--i,0)*.07s)}
 .pitem.open .strip img{opacity:1;transform:none}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
 .phead h3{position:relative;justify-self:start;width:fit-content}
@@ -588,9 +589,9 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
       <img class="chef-photo" src="img/chef.png" alt="Clara Park, founder of +54 Design">
     </div>
     <div class="chef-cols">
-      <p class="rv">Founded by Clara Park, a <b>Korean-Argentine</b> designer based in Paris, this agency blends creativity, cultures and a real passion for storytelling. With a background in interior design, we approach every brand like a space: with curiosity, exploration and the belief that great design goes far beyond looks. We create brands and help them feel personal, authentic and memorable.</p>
+      <p class="rv">Founded by Clara Park, a <b>Korean</b> <b>Argentine</b> designer based in <b>Paris</b>, this agency blends creativity, cultures and a real passion for storytelling. With a background in <b>interior design</b>, we approach every brand like a space: with curiosity, exploration and the belief that great design goes far beyond looks. We create brands and help them feel <b>personal, authentic</b> and <b>memorable</b>.</p>
       <img class="heart hand rv" style="--d:.2s" src="img/heart.png" alt="">
-      <p class="rv" style="--d:.35s">We cook up identities for <b>restaurants, cafés, bakeries and hospitality</b> brands, turning ideas into visual experiences people want to come back to. From <b>branding</b> and <b>packaging</b> to photography and digital design, we love trying new recipes, learning along the way and adding a human touch to every project.</p>
+      <p class="rv" style="--d:.35s">We cook up identities for <b>restaurants, cafés, bakeries and hospitality</b> brands, turning ideas into visual experiences people want to come back to. From <b>branding</b> and <b>packaging</b> to <b>photography</b> and <b>digital design</b>, we love trying new recipes, learning along the way and adding a human touch to every project.</p>
     </div>
   </div>
 </section>
@@ -617,10 +618,10 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
           <div><ul class="svc"><li>Packaging</li><li>Menus</li><li>Illustration</li><li>Art direction</li><li>Photography</li></ul>
           <p>A Korean bakery in Buenos Aires that keeps tradition at the heart of every recipe. We carried that warmth into every detail: special packaging for events and seasons, menus and product photography that make you want to open the box right away.</p></div>
           <div class="strip">
-            <img style="--i:0" src="img/manna-1.jpg" alt="Panettone with the HOHO! box" loading="lazy">
-            <img style="--i:1" src="img/manna-2.jpg" alt="Christmas jars with gift tags" loading="lazy">
-            <img style="--i:2" src="img/manna-3.jpg?v=3" alt="manna menu on a clipboard" loading="lazy">
-            <img style="--i:3" src="img/manna-4.jpg?v=2" alt="Bun in an orange manna box" loading="lazy">
+            <img style="--i:0" src="img/manna-1.jpg" width="1280" height="799" alt="Panettone with the HOHO! box" loading="lazy">
+            <img style="--i:1" src="img/manna-2.jpg" width="1400" height="933" alt="Christmas jars with gift tags" loading="lazy">
+            <img style="--i:2" src="img/manna-3.jpg?v=3" width="1051" height="1401" alt="manna menu on a clipboard" loading="lazy">
+            <img style="--i:3" src="img/manna-4.jpg?v=2" width="934" height="1400" alt="Bun in an orange manna box" loading="lazy">
           </div>
         </div></div></div>
       </article>
@@ -630,13 +631,13 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
           <div><ul class="svc"><li>Branding</li><li>Signage</li><li>Packaging</li><li>Menus</li><li>Posters</li><li>Photography</li></ul>
           <p>An Asian-French fusion food lab and coffee shop in Paris. A full identity that lives everywhere: from the shop sign to the sauce bottle, the menu and the loyalty card.</p></div>
           <div class="strip">
-            <img style="--i:0" src="img/ondo-1.jpg" alt="ondo shop sign under the glass roof" loading="lazy">
-            <img style="--i:1" src="img/ondo-2.jpg?v=2" alt="ondo shop windows with drink posters" loading="lazy">
-            <img style="--i:2" src="img/ondo-9.jpg" alt="ondo coffee bag with the hand-drawn our special grains label" loading="lazy">
-            <img style="--i:3" src="img/ondo-5.jpg?v=2" alt="ondo bottled drinks with illustrated labels" loading="lazy">
-            <img style="--i:4" src="img/ondo-3.jpg" alt="ondo menu on a clipboard" loading="lazy">
-            <img style="--i:5" src="img/ondo-4.jpg?v=2" alt="ondo loyalty cards in front of the shop" loading="lazy">
-            <img style="--i:6" src="img/ondo-6.jpg?v=2" alt="Goma latte poster for ondo" loading="lazy">
+            <img style="--i:0" src="img/ondo-1.jpg" width="933" height="1400" alt="ondo shop sign under the glass roof" loading="lazy">
+            <img style="--i:1" src="img/ondo-2.jpg?v=2" width="1401" height="934" alt="ondo shop windows with drink posters" loading="lazy">
+            <img style="--i:2" src="img/ondo-9.jpg" width="940" height="1175" alt="ondo coffee bag with the hand-drawn our special grains label" loading="lazy">
+            <img style="--i:3" src="img/ondo-5.jpg?v=2" width="1400" height="1050" alt="ondo bottled drinks with illustrated labels" loading="lazy">
+            <img style="--i:4" src="img/ondo-3.jpg" width="1050" height="1400" alt="ondo menu on a clipboard" loading="lazy">
+            <img style="--i:5" src="img/ondo-4.jpg?v=2" width="1050" height="1401" alt="ondo loyalty cards in front of the shop" loading="lazy">
+            <img style="--i:6" src="img/ondo-6.jpg?v=2" width="934" height="1400" alt="Goma latte poster for ondo" loading="lazy">
           </div>
         </div></div></div>
       </article>
@@ -646,17 +647,17 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
           <div><ul class="svc"><li>Photography</li><li>Food styling</li><li>Art direction</li></ul>
           <p>Photo shoots for cafés, restaurants and food brands, built around texture, colour and natural light. Every dish is styled to show its true character, so the pictures taste as good as the food.</p></div>
           <div class="strip">
-            <img style="--i:0" src="img/ph-1.jpg?v=2" alt="Café door framed with greenery" loading="lazy">
-            <img style="--i:1" src="img/ph-2.jpg?v=2" alt="Cream puffs from above" loading="lazy">
-            <img style="--i:2" src="img/ph-3.jpg?v=2" alt="Pink pickled eggs on a platter" loading="lazy">
-            <img style="--i:3" src="img/ph-4.jpg?v=2" alt="Fruit tart with strawberries, kiwi and peach" loading="lazy">
-            <img style="--i:4" src="img/ph-5.jpg?v=2" alt="Purple hummus with figs" loading="lazy">
-            <img style="--i:5" src="img/ph-6.jpg?v=2" alt="Spiced chickpeas on beetroot hummus" loading="lazy">
-            <img style="--i:6" src="img/ph-7.jpg?v=2" alt="Matcha cookies on a cooling rack" loading="lazy">
-            <img style="--i:7" src="img/ph-8.jpg?v=2" alt="Raspberry and matcha cake slices" loading="lazy">
-            <img style="--i:8" src="img/ph-9.jpg?v=2" alt="Citrus salad with burrata" loading="lazy">
-            <img style="--i:9" src="img/ph-10.jpg?v=2" alt="Roasted carrots served on a tray" loading="lazy">
-            <img style="--i:10" src="img/ph-12.jpg" alt="Warm café counter under glowing globe lamps" loading="lazy">
+            <img style="--i:0" src="img/ph-1.jpg?v=2" width="933" height="1400" alt="Café door framed with greenery" loading="lazy">
+            <img style="--i:1" src="img/ph-2.jpg?v=2" width="933" height="1400" alt="Cream puffs from above" loading="lazy">
+            <img style="--i:2" src="img/ph-3.jpg?v=2" width="933" height="1400" alt="Pink pickled eggs on a platter" loading="lazy">
+            <img style="--i:3" src="img/ph-4.jpg?v=2" width="1038" height="1400" alt="Fruit tart with strawberries, kiwi and peach" loading="lazy">
+            <img style="--i:4" src="img/ph-5.jpg?v=2" width="933" height="1400" alt="Purple hummus with figs" loading="lazy">
+            <img style="--i:5" src="img/ph-6.jpg?v=2" width="933" height="1400" alt="Spiced chickpeas on beetroot hummus" loading="lazy">
+            <img style="--i:6" src="img/ph-7.jpg?v=2" width="933" height="1400" alt="Matcha cookies on a cooling rack" loading="lazy">
+            <img style="--i:7" src="img/ph-8.jpg?v=2" width="933" height="1400" alt="Raspberry and matcha cake slices" loading="lazy">
+            <img style="--i:8" src="img/ph-9.jpg?v=2" width="933" height="1400" alt="Citrus salad with burrata" loading="lazy">
+            <img style="--i:9" src="img/ph-10.jpg?v=2" width="933" height="1400" alt="Roasted carrots served on a tray" loading="lazy">
+            <img style="--i:10" src="img/ph-12.jpg" width="933" height="1400" alt="Warm café counter under glowing globe lamps" loading="lazy">
           </div>
         </div></div></div>
       </article>
@@ -919,7 +920,7 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
   document.querySelectorAll('.pitem').forEach(it => {
     const btn = it.querySelector('button.phead');
     if (!btn) return;
-    btn.addEventListener('click', () => { const o = it.classList.toggle('open'); btn.setAttribute('aria-expanded', o); if (o) peek.classList.remove('on'); });
+    btn.addEventListener('click', () => { const o = it.classList.toggle('open'); btn.setAttribute('aria-expanded', o); if (o) { peek.classList.remove('on'); const st = it.querySelector('.strip'); if (st) { st.querySelectorAll('img').forEach(i => i.loading = 'eager'); st.scrollTo({ left: 0, behavior: 'instant' }); st.dispatchEvent(new Event('scroll')); } } });
     if (!it.dataset.img) return;
     const srcs = it.dataset.img.split(','), fan = document.getElementById('fan'), imgs = fan.querySelectorAll('img');
     const off = () => fan.classList.remove('on');
@@ -1012,8 +1013,8 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
   const L = {
     fr: {
       nav: ['accueil','contact'], tag: ['Là','où','les','grandes','marques','sont','servies.'], about: 'À propos.',
-      c1: "Fondée par Clara Park, designer d'origine coréenne et argentine installée à Paris, +54 mélange créativité, cultures et une vraie passion pour les belles histoires. Avec un bagage en architecture d'intérieur, on aborde chaque marque comme un espace : avec curiosité, l'envie d'explorer et la conviction qu'un bon design va bien plus loin que le simple « joli ». On crée des marques et on les aide à devenir personnelles, sincères et inoubliables.",
-      c2: "On imagine des identités pour les <b>restaurants, cafés, boulangeries et lieux d'accueil</b>, et on transforme leurs idées en expériences visuelles qui donnent envie de revenir. Du <b>branding</b> au <b>packaging</b>, en passant par la photo et le digital, on adore tester de nouvelles recettes, apprendre en chemin et ajouter une touche humaine à chaque projet.",
+      c1: "Fondée par Clara Park, designer d'origine <b>coréenne</b> et <b>argentine</b> installée à <b>Paris</b>, +54 mélange créativité, cultures et une vraie passion pour les belles histoires. Avec un bagage en <b>architecture d'intérieur</b>, on aborde chaque marque comme un espace : avec curiosité, l'envie d'explorer et la conviction qu'un bon design va bien plus loin que le simple « joli ». On crée des marques et on les aide à devenir <b>personnelles, sincères</b> et <b>inoubliables</b>.",
+      c2: "On imagine des identités pour les <b>restaurants, cafés, boulangeries et lieux d'accueil</b>, et on transforme leurs idées en expériences visuelles qui donnent envie de revenir. Du <b>branding</b> au <b>packaging</b>, en passant par la <b>photo</b> et le <b>digital</b>, on adore tester de nouvelles recettes, apprendre en chemin et ajouter une touche humaine à chaque projet.",
       lead: "Une sélection de projets, tout juste sortis de notre cuisine.",
       p1k: '<b>Buenos Aires</b>boulangerie-pâtisserie coréenne', p1: "Une boulangerie coréenne à Buenos Aires qui garde la tradition au cœur de chaque recette. On a glissé cette chaleur dans chaque détail : packagings spéciaux pour les événements et les saisons, menus et photos produits qui donnent envie d'ouvrir la boîte tout de suite.", p1s: ['Packaging','Menus','Illustration','Direction artistique','Photographie'],
       p2k: '<b>Paris</b>food lab · coffee shop · épicerie', p2: "Un food lab et coffee shop de cuisine fusion franco-asiatique à Paris. Une identité complète qu'on retrouve partout : de l'enseigne à la bouteille de sauce, en passant par le menu et la carte de fidélité.", p2s: ['Branding','Signalétique','Packaging','Menus','Affiches','Photographie'],
