@@ -229,6 +229,7 @@ h1,h2,h3{text-wrap:balance}
 .pin p{margin:0 0 16px;color:var(--title);font-size:16px}
 .pitem.ph .pin{grid-template-columns:1fr;gap:clamp(14px,1.6vw,22px)}
 .pitem.ph .pin p{max-width:62ch;margin:0}
+@media (min-width:900px){.pitem.ph .pin p{max-width:calc(clamp(300px,36vw,520px) * 1.3328 + 12px);text-align:justify;hyphens:auto}}
 .pitem.ph .strip img{height:clamp(300px,36vw,520px)}
 .svc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none;pointer-events:none}
 .svc li{font-size:11.5px;color:#736c63;border:1px solid #d9d1c4;border-radius:99px;padding:3px 11px;cursor:default}
@@ -631,7 +632,7 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
           </div>
         </div></div></div>
       </article>
-      <article class="pitem rv" data-img="ondo-2,ondo-5,ondo-3">
+      <article class="pitem rv" data-img="ondo-2,ondo-5,ondo-10">
         <button class="phead" aria-expanded="false"><span class="no">02</span><h3 class="has-logo"><img class="plogo ondo" src="img/logo-ondo.png" alt="ondo"></h3><span class="picon" aria-hidden="true"><img src="img/icon-ondo.png" alt=""></span><span class="kind"><b>Paris</b>food lab · coffee shop · épicerie</span><span class="plus" aria-hidden="true"></span></button>
         <div class="pbody"><div><div class="pin">
           <div><ul class="svc"><li>Branding</li><li>Signage</li><li>Packaging</li><li>Menus</li><li>Posters</li><li>Photography</li></ul>
@@ -639,11 +640,11 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
           <div class="strip">
             <img style="--i:0" src="img/ondo-1.jpg" width="933" height="1400" alt="ondo shop sign under the glass roof" loading="lazy">
             <img style="--i:1" src="img/ondo-2.jpg?v=2" width="1401" height="934" alt="ondo shop windows with drink posters" loading="lazy">
-            <img style="--i:2" src="img/ondo-9.jpg" width="940" height="1175" alt="ondo coffee bag with the hand-drawn our special grains label" loading="lazy">
-            <img style="--i:3" src="img/ondo-5.jpg?v=2" width="1400" height="1050" alt="ondo bottled drinks with illustrated labels" loading="lazy">
-            <img style="--i:4" src="img/ondo-3.jpg" width="1050" height="1400" alt="ondo menu on a clipboard" loading="lazy">
-            <img style="--i:5" src="img/ondo-4.jpg?v=2" width="1050" height="1401" alt="ondo loyalty cards in front of the shop" loading="lazy">
-            <img style="--i:6" src="img/ondo-6.jpg?v=2" width="934" height="1400" alt="Goma latte poster for ondo" loading="lazy">
+            <img style="--i:2" src="img/ondo-9.jpg?v=2" width="940" height="1175" alt="ondo coffee bag with the hand-drawn our special grains label" loading="lazy">
+            <img style="--i:3" src="img/ondo-10.jpg" width="1050" height="1400" alt="ondo lunch menu and drinks menu on clipboards" loading="lazy">
+            <img style="--i:4" src="img/ondo-4.jpg?v=2" width="1050" height="1401" alt="ondo loyalty cards in front of the shop" loading="lazy">
+            <img style="--i:5" src="img/ondo-6.jpg?v=2" width="934" height="1400" alt="Goma latte poster for ondo" loading="lazy">
+            <img style="--i:6" src="img/ondo-5.jpg?v=2" width="1400" height="1050" alt="ondo bottled drinks with illustrated labels" loading="lazy">
           </div>
         </div></div></div>
       </article>
@@ -721,7 +722,7 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
           <div class="course">
             <h3><img class="lt hand" style="--h:155" src="img/h2-accomp.png" alt="Les accompagnements"></h3>
             <ul>
-              <li style="--k:0"><button class="dish" aria-pressed="false" data-img="c-menus"><b>Menus</b><i>easy to read, hard to forget</i></button></li>
+              <li style="--k:0"><button class="dish" aria-pressed="false" data-img="c-menus-2"><b>Menus</b><i>easy to read, hard to forget</i></button></li>
               <li style="--k:1"><button class="dish" aria-pressed="false" data-img="c-print"><b>Print materials</b><i>cards, flyers, stickers &amp; more</i></button></li>
             </ul>
             <span class="nam" aria-hidden="true"><img class="hand" src="img/h3-nam1.png" alt=""><img class="hand" src="img/h3-nam2.png" alt=""><img class="hand" src="img/h3-nam3.png" alt=""></span>
@@ -911,15 +912,24 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
       const stops = [...st.querySelectorAll('img')].map(i => Math.min(max, i.offsetLeft - st.offsetLeft)).concat(max);
       let to = stops.filter(x => dir > 0 ? x > from + 8 : x < from - 8).sort((a, b) => Math.abs(a - want) - Math.abs(b - want))[0];
       if (to === undefined) to = dir > 0 ? max : 0;
+      glideTo(to, Math.min(1100, 600 + Math.abs(to - from) * .5));
+    };
+    const glideTo = (to, dur) => {
+      const from = st.scrollLeft;
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { st.scrollTo({ left: to, behavior: 'instant' }); return; }
       cancelAnimationFrame(raf); st.style.scrollSnapType = 'none';
-      const dur = Math.min(1100, 600 + Math.abs(to - from) * .5), t0 = performance.now(), ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      const t0 = performance.now(), ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
       const step = now => { const k = Math.min(1, (now - t0) / dur); st.scrollLeft = from + (to - from) * ease(k);
         if (k < 1) raf = requestAnimationFrame(step); else { st.style.scrollSnapType = ''; upd(); } };
       raf = requestAnimationFrame(step);
     };
     const pv = mk('prev', 'M12.5 4 L6.5 10 L12.5 16', -1, 'Previous photos'), nx = mk('next', 'M7.5 4 L13.5 10 L7.5 16', 1, 'Next photos');
-    const upd = () => { pv.hidden = st.scrollLeft < 8; nx.hidden = st.scrollLeft + st.clientWidth > st.scrollWidth - 8; };
+    // after the last photo, wait 5 seconds and glide slowly back to the first one
+    let loopT = 0;
+    const upd = () => { pv.hidden = st.scrollLeft < 8; nx.hidden = st.scrollLeft + st.clientWidth > st.scrollWidth - 8;
+      const atEnd = nx.hidden && !pv.hidden;
+      if (atEnd && !loopT) loopT = setTimeout(() => { loopT = 0; if (nx.hidden) glideTo(0, Math.min(2600, 1200 + st.scrollLeft * .35)); }, 5000);
+      else if (!atEnd && loopT) { clearTimeout(loopT); loopT = 0; } };
     st.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); st.querySelectorAll('img').forEach(i => i.addEventListener('load', upd)); upd();
     // always start at the first photo after a reload or coming back to the page
     const rs = () => { st.scrollTo({ left: 0, behavior: 'instant' }); upd(); };
