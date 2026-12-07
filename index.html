@@ -487,7 +487,7 @@ form{display:grid;gap:26px}
 .printer .yay{position:absolute;top:calc(clamp(120px,14vw,200px) - 24px);right:-75px;width:150px;aspect-ratio:500/588;z-index:1}
 /* wine flows down the right side of the receipt: bottle on the top-right corner, glasses + puddle at the bottom (sized/placed by fitHH) */
 .hh .bt,.hh .mk,.hh .st{translate:12% -4%}
-.hh .st{scale:1 var(--s,2)}
+.hh svg.st{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .hh .g,.hh .pd{translate:0 var(--t,70%)}
 @media (min-width:901px){.printer{padding-right:max(0px,calc(84px - max(5vw,16px) - max(0px,(100vw - 1240px) / 2)))}}
 .hh img{position:absolute;inset:0;width:100%;height:100%}
@@ -819,7 +819,7 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
         <p class="done" id="f-done" hidden></p>
       </form>
       <div class="printer rv" style="--d:.2s">
-        <div class="yay hh" aria-hidden="true"><img class="hand pd" src="img/hh-puddle.png?v=3" alt=""><img class="hand g g1" src="img/hh-g1.png?v=3" alt=""><img class="hand g g2" src="img/hh-g2.png?v=3" alt=""><img class="hand g g3" src="img/hh-g3.png?v=3" alt=""><img class="hand st" src="img/hh-stream.png" alt=""><img class="hand bt" src="img/hh-bottle.png" alt=""><img class="hand mk" src="img/hh-marks.png" alt=""></div>
+        <div class="yay hh" aria-hidden="true"><img class="hand pd" src="img/hh-puddle.png?v=3" alt=""><img class="hand g g1" src="img/hh-g1.png?v=3" alt=""><img class="hand g g2" src="img/hh-g2.png?v=3" alt=""><img class="hand g g3" src="img/hh-g3.png?v=3" alt=""><svg class="hand st" viewBox="0 0 500 588" preserveAspectRatio="none"><image href="img/hh-pour.png?v=4" x="200" y="100" width="220" height="700" preserveAspectRatio="none"/></svg><img class="hand bt" src="img/hh-bottle.png" alt=""><img class="hand mk" src="img/hh-marks.png" alt=""></div>
           <div class="receipt">
             <div>WE ARE PREPARING YOUR ORDER,<br>PLEASE TAKE YOUR RECEIPT</div>
             <hr>
@@ -1043,6 +1043,13 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
   const f = document.getElementById('f'), done = document.getElementById('f-done');
   // happy hour wine: bottle straddles the receipt's top-right corner, the pour runs down beside it, glasses + puddle end at the bottom
   const hhEl = document.querySelector('.hh'), rcp = document.querySelector('.receipt'), prn = document.querySelector('.printer');
+  // the pour is her own stroke, redrawn along a longer smooth path; only a small stretch adapts it to each screen
+  const pourEl = hhEl && hhEl.querySelector('svg.st image');
+  const drawPour = sc => {
+    if (!pourEl) return;
+    const f = (129.4 + 217.6 * sc - 146) / 590;
+    pourEl.setAttribute('y', (146 - 46 * f).toFixed(1)); pourEl.setAttribute('height', (700 * f).toFixed(1));
+  };
   const fitHH = () => {
     if (!hhEl || !rcp || !prn) return;
     const vw = document.documentElement.clientWidth, rRight = prn.getBoundingClientRect().left + rcp.offsetLeft + rcp.offsetWidth;
@@ -1050,7 +1057,7 @@ addEventListener('DOMContentLoaded',go);addEventListener('load',go);setTimeout(g
     const top = rcp.offsetTop - .115 * W, t = Math.max(.3, (rcp.offsetHeight + 6 - (top - rcp.offsetTop)) / h - 1);
     Object.assign(hhEl.style, {width: W + 'px', right: (prn.offsetWidth - rcp.offsetLeft - rcp.offsetWidth - W / 2) + 'px', top: top + 'px'});
     hhEl.style.setProperty('--t', (t * 100).toFixed(1) + '%');
-    hhEl.style.setProperty('--s', Math.max(1, (32 + 100 * t) / 38).toFixed(2));
+    drawPour(Math.max(1, (32 + 100 * t) / 38));
   };
   fitHH(); addEventListener('resize', fitHH); addEventListener('load', fitHH); document.fonts && document.fonts.ready.then(fitHH);
   // back to top: shows up once the visitor gets near the bottom of the page
