@@ -229,6 +229,7 @@ h1,h2,h3{text-wrap:balance}
 .pin p{margin:0 0 16px;color:var(--title);font-size:16px}
 .pitem.ph .pin{grid-template-columns:1fr;gap:clamp(14px,1.6vw,22px)}
 .pitem.ph .pin p{max-width:62ch;margin:0}
+@media (min-width:900px){.pin p,.step p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}}
 @media (min-width:900px){.pitem.ph .pin p{max-width:calc(clamp(300px,36vw,520px) * 1.3328 + 12px);text-align:justify;hyphens:auto}}
 .pitem.ph .strip img{height:clamp(300px,36vw,520px)}
 .svc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none;pointer-events:none}
